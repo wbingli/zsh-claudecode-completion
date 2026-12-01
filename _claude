@@ -2,7 +2,7 @@
 
 # Zsh completion script for Claude Code CLI
 # https://github.com/anthropics/claude-code
-# Auto-generated for Claude v2.1.296
+# Auto-generated for Claude v2.1.333
 
 _claude_session_ids() {
   # Claude stores each project under ~/.claude/projects/ with a mangled
@@ -1393,6 +1393,7 @@ case $subcmd in
         '--kill-session-after-min[Cap a session child'\''s wall-clock life at N min (runaway backstop)]:n:' \
         '--lock-to-account[Lock runner to a single account at registration (webhook-driven on-demand spawn)]:id:' \
         '--log-file[Tee runner logs to a file in append mode. Stdout is unchanged]:path:_files' \
+        '--log-file-no-follow[Write no log file, and warn on stderr, where --log-file lies behind a symbolic link or names a hard-linked file]' \
         '--log-level[Log level: info or debug (default: info)]:level:(info debug)' \
         '--max-hold-min[With --hold-idle-file: release the session anyway N min after it went idle. Default: 1440, 0 disables the hold]:n:' \
         '--post-session-hook-timeout-sec[SIGTERM budget for the post-session lifecycle hook, on every session end including runner shutdown. Default: 60]:n:' \
@@ -1525,7 +1526,7 @@ _arguments -s \
   '--append-subagent-system-prompt-file[Read a system prompt from a file and append it to every Task-tool subagent'\''s system prompt (only works with --print)]:file:_files' \
   '--append-system-prompt[Append a system prompt to the default system prompt]:prompt:' \
   '--append-system-prompt-file[Append a system prompt from a file to the default system prompt]:file:_files' \
-  '--autocompact[Auto-compact window size (auto, or 100k-1M tokens)]:size:' \
+  '--autocompact[Auto-compact window size (auto, or at least 100k tokens)]:size:' \
   '--ax-screen-reader[Render screen-reader friendly output (flat text, no decorative borders or animations)]' \
   '--bare[Minimal mode: skip hooks, LSP, plugin sync, attribution, auto-memory, background prefetches, keychain reads, and CLAUDE.md auto-discovery. Sets CLAUDE_CODE_SIMPLE=1]' \
   '(--bg --background)'{--bg,--background}'[Start the session as a background agent and return immediately (manage with `claude agents`)]' \
@@ -1581,7 +1582,7 @@ _arguments -s \
   '(--remote-control --rc)'{--remote-control,--rc}'[Start an interactive session with Remote Control enabled (optionally named)]::name:' \
   '--remote-control-session-name-prefix[Prefix for auto-generated Remote Control session names (default: hostname)]:prefix:' \
   '--replay-user-messages[Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)]' \
-  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
+  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also starts no plugin language servers, confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
   '(-r --resume)'{-r,--resume}'[Resume a conversation by session ID or name, or open interactive picker with optional search term]:session:_claude_session_ids' \
   '--safe-mode[Start with all customizations disabled — useful for troubleshooting a broken configuration. Admin-managed settings still apply. Sets CLAUDE_CODE_SAFE_MODE=1]' \
   '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \

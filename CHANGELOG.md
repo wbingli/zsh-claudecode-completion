@@ -2,6 +2,15 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.333] - 2026-12-01
+
+### Added
+- New `self-hosted-runner` flag: `--log-file-no-follow`
+
+### Changed
+- Updated descriptions for `--autocompact` (at least 100k tokens) and `--restricted` (starts no plugin language servers)
+- Verified every other command, subcommand and flag against the 2.1.333 `--help` output (including the hidden commands)
+
 ## [2.1.330] - 2026-11-21
 
 ### Added
