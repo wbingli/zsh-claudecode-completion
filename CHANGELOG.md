@@ -2,6 +2,14 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.334] - 2026-12-02
+
+### Added
+- New `self-hosted-runner --log-file-no-follow` flag: write no log file, and warn on stderr, where `--log-file` lies behind a symbolic link or names a hard-linked file
+
+### Changed
+- Verified every other command, subcommand and flag against the 2.1.334 `--help` output (including the hidden commands); deprecated aliases `--pool-secret-file` and `--drain-wait-bg-tasks-sec` are deliberately not completed
+
 ## [2.1.330] - 2026-11-21
 
 ### Added
