@@ -839,6 +839,26 @@ for (( i=2; i < CURRENT; i++ )); do
   fi
 done
 
+# Rewrite `--opt=value` words before the cursor as `--opt value`, the form the
+# option specs describe. Otherwise _arguments takes the whole word as a
+# positional and the command list after it disappears. This runs after the
+# scan above, so a value that is also a command name (`--name=update`) is not
+# taken for the command.
+local -a _eq_words
+local -i _eq_i _eq_current=$CURRENT _eq_subcmd_pos=$subcmd_pos
+for (( _eq_i = 1; _eq_i <= $#words; _eq_i++ )); do
+  if (( _eq_i < CURRENT )) && [[ $words[_eq_i] == --?*=* ]]; then
+    _eq_words+=( "${words[_eq_i]%%=*}" "${words[_eq_i]#*=}" )
+    (( _eq_current++ ))
+    (( _eq_i < subcmd_pos )) && (( _eq_subcmd_pos++ ))
+  else
+    _eq_words+=( "$words[_eq_i]" )
+  fi
+done
+words=( "$_eq_words[@]" )
+CURRENT=$_eq_current
+subcmd_pos=$_eq_subcmd_pos
+
 # If no subcommand found yet, fall through to main _arguments
 if [[ -n "$subcmd" ]]; then
 # Drop everything before the subcommand so that $words[1] is the subcommand
