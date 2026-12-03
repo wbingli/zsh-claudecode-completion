@@ -298,6 +298,7 @@ These patterns cause duplicate completions and must NOT be used:
 ### Required Structure
 The completion script must use this flat structure:
 - A scan over `$words` for the first known command **before the cursor** (`i < CURRENT`). The word being completed is not a command yet, and words after the cursor must not change what is offered
+- Right after that scan, the `_eq_words` block rewrites every `--opt=value` word before the cursor as `--opt value`, and moves `subcmd_pos` with it. It must stay after the scan, or a value that is also a command name (`--name=update`) is taken for the command. The option specs stay in the `--opt value` form: do not add `=` to them. With `=` specs zsh inserts `--opt=` when it completes the option name, a `~/path` typed after that is not expanded, and `self-hosted-runner` rejects `--flag=value`. Keep the block and `scripts/tests/test-equals-form-words.sh` when regenerating
 - `$words` trimmed so the command is `$words[1]`: `shift $(( subcmd_pos - 1 )) words; (( CURRENT -= subcmd_pos - 1 ))`. `_arguments` counts positionals from `$words[2]`, so after the trim a block lists only its own arguments
 - One more `shift words; (( CURRENT-- ))` at each nested level, right before that level's `case` (see `mcp`, `plugin`, `plugin marketplace`)
 - **No `':cmd:'` placeholder specs.** They were needed when the whole command line was passed to `_arguments`; with the trimmed `$words` they shift every positional by one
