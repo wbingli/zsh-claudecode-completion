@@ -942,6 +942,7 @@ case $subcmd in
             '--callback-port[Fixed port for OAuth callback (for servers requiring pre-registered redirect URIs)]:port:' \
             '--client-id[OAuth client ID for HTTP/SSE servers]:clientId:' \
             '--client-secret[Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)]' \
+            '--web[Add the server to claude.ai as a connector, not to your Claude Code config (needs a claude.ai sign-in on a paid plan)]' \
             '(-e --env)*'{-e,--env}'[Set environment variables (e.g. -e KEY=value)]:env:' \
             '(-H --header)*'{-H,--header}'[Set headers for HTTP/SSE servers (e.g. -H "X-Api-Key: abc123" -H "X-Custom: value")]:header:' \
             '(-h --help)'{-h,--help}'[Display help]' \
@@ -1363,6 +1364,7 @@ case $subcmd in
       _arguments \
         '--agent-proxy-url[Route every session this runner runs through the agent proxy at <url> (https:// only, no user name or password)]:url:' \
         '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
+        '--no-agent-proxy-session-tokens[Register directly, not through the agent proxy, so this runner and its sessions hold real tokens]' \
         '--base-dir[Base directory for repo checkouts (default: /workspace; required on Windows, which has no default)]:path:_files -/' \
         '--capacity[Max concurrent sessions (default: 1)]:n:' \
         '--checkout-hook-timeout-min[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
@@ -1490,6 +1492,7 @@ case $subcmd in
     ;;
   gateway)
     _arguments \
+      '*--check[Run these checks and exit without starting (available: config)]:check:_sequence compadd config' \
       '--config[Path to gateway YAML config]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]'
     return

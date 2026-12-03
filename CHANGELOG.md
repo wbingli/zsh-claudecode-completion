@@ -2,6 +2,16 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.335] - 2026-12-03
+
+### Added
+- New `mcp add --web` flag: add the server to claude.ai as a connector instead of the Claude Code config
+- New `gateway --check` flag: run checks (`config`) and exit without starting
+- New `self-hosted-runner --no-agent-proxy-session-tokens` flag: register directly, not through the agent proxy
+
+### Changed
+- Verified every other command, subcommand and flag against the 2.1.335 `--help` output (including the hidden commands); deprecated aliases `--pool-secret-file` and `--drain-wait-bg-tasks-sec` are deliberately not completed
+
 ## [2.1.334] - 2026-12-02
 
 ### Added
