@@ -25,7 +25,7 @@ required_flags=(
 )
 
 for flag in "${required_flags[@]}"; do
-    if ! grep -qF -- "'$flag[" "$COMPLETION_FILE"; then
+    if ! grep -qF -e "'$flag[" -e "'$flag=[" "$COMPLETION_FILE"; then
         fail "missing required hidden flag '$flag' in $COMPLETION_FILE — the CLI still accepts it even though it's not listed in 'claude --help' (see the Hidden Flags table in .claude/commands/update-completions.md)"
     fi
     log "found $flag"

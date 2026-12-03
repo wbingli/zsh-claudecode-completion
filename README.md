@@ -50,6 +50,57 @@ Reload your shell:
 exec zsh
 ```
 
+### Prezto
+
+Clone the repository into a Prezto contrib directory:
+
+```bash
+mkdir -p ~/.zprezto-contrib
+git clone https://github.com/wbingli/zsh-claudecode-completion.git \
+  ~/.zprezto-contrib/zsh-claudecode-completion
+```
+
+Then edit `${ZDOTDIR:-$HOME}/.zpreztorc`:
+
+1. Enable the contrib directory (uncomment the `pmodule-dirs` line, or add it):
+
+   ```zsh
+   zstyle ':prezto:load' pmodule-dirs $HOME/.zprezto-contrib
+   ```
+
+2. Add `'zsh-claudecode-completion'` to the `pmodule` list **before** `'completion'`. Prezto runs `compinit` in the `completion` module, so the completions must be on `$fpath` before that:
+
+   ```zsh
+   zstyle ':prezto:load' pmodule \
+     'environment' \
+     'terminal' \
+     'editor' \
+     'history' \
+     'directory' \
+     'spectrum' \
+     'utility' \
+     'zsh-claudecode-completion' \
+     'completion' \
+     'history-substring-search' \
+     'prompt'
+   ```
+
+3. Delete Prezto's completion dump, so `compinit` rebuilds it with the new module. Skipping this leaves `claude <TAB>` silently broken for up to 20 hours:
+
+   ```bash
+   rm -f ~/.cache/prezto/zcompdump*
+   ```
+
+Reload your shell:
+
+```bash
+exec zsh
+```
+
+Check it worked: `claude <TAB>` should list commands.
+
+To update, run `git -C ~/.zprezto-contrib/zsh-claudecode-completion pull`, then repeat step 3 and `exec zsh`.
+
 ### Manual Installation
 
 Clone the repository:

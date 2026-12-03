@@ -852,22 +852,22 @@ shift $(( subcmd_pos - 1 )) words
 case $subcmd in
   agents)
     _arguments -s \
-      '*--add-dir[Additional directory to allow tool access to in dispatched sessions (repeatable)]:directory:_files -/' \
-      '--agent[Default agent for sessions dispatched from agent view. Overrides the agent setting]:agent:_claude_agents' \
+      '*--add-dir=[Additional directory to allow tool access to in dispatched sessions (repeatable)]:directory:_files -/' \
+      '--agent=[Default agent for sessions dispatched from agent view. Overrides the agent setting]:agent:_claude_agents' \
       '--all[With --json: also include completed background sessions]' \
       '--allow-dangerously-skip-permissions[Make bypass-permissions mode available to dispatched sessions without defaulting to it]' \
-      '--cwd[Show only background sessions started under path]:path:_files -/' \
+      '--cwd=[Show only background sessions started under path]:path:_files -/' \
       '--dangerously-skip-permissions[Alias for --permission-mode bypassPermissions]' \
-      '--effort[Default effort level for sessions dispatched from agent view]:level:(low medium high xhigh max ultracode)' \
+      '--effort=[Default effort level for sessions dispatched from agent view]:level:(low medium high xhigh max ultracode)' \
       '(-h --help)'{-h,--help}'[Display help for command]' \
       '--json[Print active sessions (interactive and background) as a JSON array and exit (for scripting; does not require a TTY)]' \
-      '*--mcp-config[MCP server configuration to apply to dispatched sessions (repeatable)]:config:_files' \
-      '--model[Default model for sessions dispatched from agent view]:model:_claude_models' \
-      '--permission-mode[Default permission mode for sessions dispatched from agent view]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
-      '*--plugin-dir[Load plugins from specified directory for the agent view and dispatched sessions (repeatable)]:path:_files -/' \
+      '*--mcp-config=[MCP server configuration to apply to dispatched sessions (repeatable)]:config:_files' \
+      '--model=[Default model for sessions dispatched from agent view]:model:_claude_models' \
+      '--permission-mode=[Default permission mode for sessions dispatched from agent view]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
+      '*--plugin-dir=[Load plugins from specified directory for the agent view and dispatched sessions (repeatable)]:path:_files -/' \
       '--restricted[Start dispatched sessions in restricted mode]' \
-      '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
-      '--settings[Settings file or JSON string to apply to the agent view and dispatched sessions]:file-or-json:_files' \
+      '--setting-sources=[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
+      '--settings=[Settings file or JSON string to apply to the agent view and dispatched sessions]:file-or-json:_files' \
       '--strict-mcp-config[Only use MCP servers from --mcp-config in dispatched sessions]'
     return
     ;;
@@ -879,8 +879,8 @@ case $subcmd in
     ;;
   rm)
     _arguments \
-      '--discard-unpushed[Also discard the worktree'\''s unpushed commits (and any uncommitted changes) while it is still the same worktree at that commit - pass the value a previous claude rm <id> reported]:commit@worktree-id:' \
-      '--force-remove-worktree[Delete the worktree directory even though the WorktreeRemove hook or git couldn'\''t remove it - pass the value a previous claude rm <id> reported]:worktree-id:' \
+      '--discard-unpushed=[Also discard the worktree'\''s unpushed commits (and any uncommitted changes) while it is still the same worktree at that commit - pass the value a previous claude rm <id> reported]:commit@worktree-id:' \
+      '--force-remove-worktree=[Delete the worktree directory even though the WorktreeRemove hook or git couldn'\''t remove it - pass the value a previous claude rm <id> reported]:worktree-id:' \
       '(-h --help)'{-h,--help}'[Display help for command]' \
       ':session:_claude_background_session_ids'
     return
@@ -903,7 +903,7 @@ case $subcmd in
           _arguments \
             '--claudeai[Use Claude subscription (default)]' \
             '--console[Use Anthropic Console (API usage billing) instead of Claude subscription]' \
-            '--email[Pre-populate email address on the login page]:email:' \
+            '--email=[Pre-populate email address on the login page]:email:' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--sso[Force SSO login flow]'
           ;;
@@ -939,14 +939,14 @@ case $subcmd in
           ;;
         add)
           _arguments \
-            '--callback-port[Fixed port for OAuth callback (for servers requiring pre-registered redirect URIs)]:port:' \
-            '--client-id[OAuth client ID for HTTP/SSE servers]:clientId:' \
+            '--callback-port=[Fixed port for OAuth callback (for servers requiring pre-registered redirect URIs)]:port:' \
+            '--client-id=[OAuth client ID for HTTP/SSE servers]:clientId:' \
             '--client-secret[Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)]' \
-            '(-e --env)*'{-e,--env}'[Set environment variables (e.g. -e KEY=value)]:env:' \
-            '(-H --header)*'{-H,--header}'[Set headers for HTTP/SSE servers (e.g. -H "X-Api-Key: abc123" -H "X-Custom: value")]:header:' \
+            '(-e --env)*'{-e+,--env=}'[Set environment variables (e.g. -e KEY=value)]:env:' \
+            '(-H --header)*'{-H+,--header=}'[Set headers for HTTP/SSE servers (e.g. -H "X-Api-Key: abc123" -H "X-Custom: value")]:header:' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-s --scope)'{-s,--scope}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)' \
-            '(-t --transport)'{-t,--transport}'[Transport type (stdio, sse, http). Defaults to stdio if not specified]:transport:(stdio sse http)' \
+            '(-s --scope)'{-s+,--scope=}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)' \
+            '(-t --transport)'{-t+,--transport=}'[Transport type (stdio, sse, http). Defaults to stdio if not specified]:transport:(stdio sse http)' \
             ':name:' \
             ':commandOrUrl:_files' \
             '*:args:_files'
@@ -954,21 +954,21 @@ case $subcmd in
         remove)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-s --scope)'{-s,--scope}'[Configuration scope (local, user, or project) - if not specified, removes from whichever scope it exists in]:scope:(local user project)' \
+            '(-s --scope)'{-s+,--scope=}'[Configuration scope (local, user, or project) - if not specified, removes from whichever scope it exists in]:scope:(local user project)' \
             ':name:_claude_mcp_servers'
           ;;
         add-json)
           _arguments \
             '--client-secret[Prompt for OAuth client secret (or set MCP_CLIENT_SECRET env var)]' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-s --scope)'{-s,--scope}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)' \
+            '(-s --scope)'{-s+,--scope=}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)' \
             ':name:' \
             ':json:'
           ;;
         add-from-claude-desktop)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-s --scope)'{-s,--scope}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)'
+            '(-s --scope)'{-s+,--scope=}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)'
           ;;
         get)
           _arguments \
@@ -1027,9 +1027,9 @@ case $subcmd in
             '--dry-run[Print what would be tagged without creating it]' \
             '(-f --force)'{-f,--force}'[Skip the dirty-working-tree and tag-already-exists checks]' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-m --message)'{-m,--message}'[Tag annotation message (use %s for the version)]:msg:' \
+            '(-m --message)'{-m+,--message=}'[Tag annotation message (use %s for the version)]:msg:' \
             '--push[Push the tag to --remote after creating it]' \
-            '--remote[Remote to push to with --push (default: origin)]:name:' \
+            '--remote=[Remote to push to with --push (default: origin)]:name:' \
             '::path:_files'
           ;;
         test)
@@ -1041,7 +1041,7 @@ case $subcmd in
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Output the validation report as JSON (same exit codes)]' \
-            '--profile[Also exit 1 when the plugin directory would refuse a submission of the plugin on a check this command runs]:profile:(directory)' \
+            '--profile=[Also exit 1 when the plugin directory would refuse a submission of the plugin on a check this command runs]:profile:(directory)' \
             '--strict[Treat warnings as errors (exit 1). Use in CI to fail on unrecognized fields, missing metadata, and other issues that the runtime tolerates]' \
             ':path:_files'
           ;;
@@ -1082,7 +1082,7 @@ case $subcmd in
             (( CURRENT -= i - 1 ))
             _arguments \
               '--bare[Write a blank template (prompt.md + graders/criteria.md) instead of running the interview]' \
-              '--eval-dir[Directory (below the current directory) to write cases into (default: experimental.evals from the plugin.json in the current directory, else evals/)]:dir:_files -/' \
+              '--eval-dir=[Directory (below the current directory) to write cases into (default: experimental.evals from the plugin.json in the current directory, else evals/)]:dir:_files -/' \
               '(-h --help)'{-h,--help}'[Display help]' \
               '(-i --interactive)'{-i,--interactive}'[Run the authoring interview (already the default in a terminal); requires an interactive terminal]' \
               '::name:'
@@ -1090,29 +1090,29 @@ case $subcmd in
             # The action is in braces because `_arguments` passes compadd
             # options to a bare action, and `_alternative` rejects them.
             _arguments -s \
-              '--ablation[Run a no-plugin baseline arm and report the score delta (none or with-without; default: with-without whenever a plugin resolves by name or target path, none otherwise; with-only graders like tool_used: Skill act as a plugin-fired indicator, not part of the score)]:mode:(none with-without)' \
+              '--ablation=[Run a no-plugin baseline arm and report the score delta (none or with-without; default: with-without whenever a plugin resolves by name or target path, none otherwise; with-only graders like tool_used: Skill act as a plugin-fired indicator, not part of the score)]:mode:(none with-without)' \
               '--allow-real-servers[With --mocks record: also start the plugin'\''s real MCP server processes for servers with no mock (runs as you, outside the OS sandbox that confines shell tools; use only on plugins you trust)]' \
-              '*--allow-tools[Operator grant for gated tools (Bash, Write, Edit, WebFetch, mcp__*). Supports Tool(pattern:*) syntax]:tools:' \
-              '--case[Filter cases by name glob]:glob:' \
-              '*--disallow-tools[Built-in tools to keep from Claude in every case, even if granted (e.g. Agent TaskStop)]:tools:' \
-              '(-j --concurrency)'{-j,--concurrency}'[Run up to n agent runs at once (1-8; default 1); each is a full claude child on your own credential sharing one rate limit, results keep case order]:n:' \
-              '--eval-dir[Directory name (below the plugin) that holds the eval cases; results go to <plugin>/<dir>/results/ (default: the manifest'\''s experimental.evals value, else evals/)]:dir:_files -/' \
+              '*--allow-tools=[Operator grant for gated tools (Bash, Write, Edit, WebFetch, mcp__*). Supports Tool(pattern:*) syntax]:tools:' \
+              '--case=[Filter cases by name glob]:glob:' \
+              '*--disallow-tools=[Built-in tools to keep from Claude in every case, even if granted (e.g. Agent TaskStop)]:tools:' \
+              '(-j --concurrency)'{-j+,--concurrency=}'[Run up to n agent runs at once (1-8; default 1); each is a full claude child on your own credential sharing one rate limit, results keep case order]:n:' \
+              '--eval-dir=[Directory name (below the plugin) that holds the eval cases; results go to <plugin>/<dir>/results/ (default: the manifest'\''s experimental.evals value, else evals/)]:dir:_files -/' \
               '(-h --help)'{-h,--help}'[Display help]' \
-              '--json[Print the full run result (prompts, graders, per-run scores) as JSON to stdout, or write it to a .json file]::path:_files' \
-              '--judge-model[Override LLM-grader model (default: haiku)]:model:_claude_models' \
+              '--json=[Print the full run result (prompts, graders, per-run scores) as JSON to stdout, or write it to a .json file]::path:_files' \
+              '--judge-model=[Override LLM-grader model (default: haiku)]:model:_claude_models' \
               '--keep-temp[Preserve scaffold dirs for debugging]' \
-              '--max-cost-usd[Optional hard cost ceiling; abort and report partial results if hit (exit 2). Checked before each run launches, so overrun is bounded to runs in flight; paid graders are skipped on breach while free graders still score]:usd:' \
-              '--mocks[Mock stand-ins for MCP servers, from <eval dir>/mocks/ (default: record). record: a server with no mock isn'\''t started (see --allow-real-servers); off: every real server starts, gated by --allow-tools]:mode:(record off)' \
-              '--model[Override model for all cases]:model:_claude_models' \
+              '--max-cost-usd=[Optional hard cost ceiling; abort and report partial results if hit (exit 2). Checked before each run launches, so overrun is bounded to runs in flight; paid graders are skipped on breach while free graders still score]:usd:' \
+              '--mocks=[Mock stand-ins for MCP servers, from <eval dir>/mocks/ (default: record). record: a server with no mock isn'\''t started (see --allow-real-servers); off: every real server starts, gated by --allow-tools]:mode:(record off)' \
+              '--model=[Override model for all cases]:model:_claude_models' \
               '--no-publish[Keep the HTML report local only; skip publishing it to claude.ai]' \
               '--no-scaffold[Explicitly skip scaffold_script]' \
-              '--output-dir[Directory for aggregate-result.json (default: ./<eval dir>/results/<timestamp>/)]:dir:_files -/' \
+              '--output-dir=[Directory for aggregate-result.json (default: ./<eval dir>/results/<timestamp>/)]:dir:_files -/' \
               '--publish-report[Also require publishing the report to claude.ai (already the default when your account supports it); explains why if unavailable]' \
-              '--report[Write the self-contained HTML report (scores, prompts, grader verdicts) to path instead of the results dir]:path:_files' \
-              '--runs[Override per-case runs (default: case.runs ?? 3)]:n:' \
+              '--report=[Write the self-contained HTML report (scores, prompts, grader verdicts) to path instead of the results dir]:path:_files' \
+              '--runs=[Override per-case runs (default: case.runs ?? 3)]:n:' \
               '--scaffold[Run each case'\''s scaffold_script (runs author-supplied bash as you; off by default — only use on case files you authored)]' \
-              '*--tag[Filter cases by tag (repeatable)]:tag:' \
-              '--threshold[Exit 1 if any case score is below this threshold (default: 1.0)]:threshold:' \
+              '*--tag=[Filter cases by tag (repeatable)]:tag:' \
+              '--threshold=[Exit 1 if any case score is below this threshold (default: 1.0)]:threshold:' \
               '--trust-plugin[Assert that you trust this plugin'\''s code and eval suite, and skip the first-run trust prompt (for CI; does not imply --scaffold, --allow-tools, or --mocks off)]' \
               '--verbose[Log per-message trace events to the debug log (use --debug-file to read them)]' \
               '::command-or-target:{_alternative "commands:command:(init)" "plugins:installed plugin:_claude_installed_plugins" "files:target:_files"}'
@@ -1130,15 +1130,15 @@ case $subcmd in
                   '--claudeai[Add the marketplace of this name that claude.ai hosts for you, by its listed name or its local name]' \
                   '(-h --help)'{-h,--help}'[Display help]' \
                   '--json[Print one machine-readable result line as the last line on stdout (same exit codes)]' \
-                  '--scope[Where to declare the marketplace: user (default), project, or local]:scope:(user project local)' \
-                  '*--sparse[Limit checkout to specific directories via git sparse-checkout (for monorepos), e.g. --sparse .claude-plugin plugins]:path:_files -/' \
+                  '--scope=[Where to declare the marketplace: user (default), project, or local]:scope:(user project local)' \
+                  '*--sparse=[Limit checkout to specific directories via git sparse-checkout (for monorepos), e.g. --sparse .claude-plugin plugins]:path:_files -/' \
                   ':source:_files'
                 ;;
               remove|rm)
                 _arguments \
                   '(-h --help)'{-h,--help}'[Display help]' \
                   '--json[Print one machine-readable result line as the last line on stdout (same exit codes)]' \
-                  '--scope[Remove the marketplace declaration from a specific settings scope: user, project, or local. Omit to remove it from every scope]:scope:(user project local)' \
+                  '--scope=[Remove the marketplace declaration from a specific settings scope: user, project, or local. Omit to remove it from every scope]:scope:(user project local)' \
                   ':name:_claude_marketplaces'
                 ;;
               update)
@@ -1160,23 +1160,23 @@ case $subcmd in
           ;;
         init|new)
           _arguments \
-            '--author[Author name (default: git config user.name)]:name:' \
-            '--author-email[Author email (default: git config user.email)]:email:' \
-            '--description[Manifest description]:text:' \
+            '--author=[Author name (default: git config user.name)]:name:' \
+            '--author-email=[Author email (default: git config user.email)]:email:' \
+            '--description=[Manifest description]:text:' \
             '(-f --force)'{-f,--force}'[Overwrite an existing .claude-plugin/ at the target]' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '*--with[Also scaffold additional components]:component:(skills agents hooks mcp lsp output-style channel)' \
+            '*--with=[Also scaffold additional components]:component:(skills agents hooks mcp lsp output-style channel)' \
             ':name:'
           ;;
         install|i)
           _arguments \
-            '--accept-command[Accept the marketplace-declared command (a command-source install, or the headersHelper fetching the archive) whose sha256 a previous --json run reported as shownCommand.sha256; only covers that exact command for that plugin/marketplace]:sha256:' \
-            '*--config[Set a userConfig option declared in the plugin'\''s manifest (repeatable)]:key=value:' \
+            '--accept-command=[Accept the marketplace-declared command (a command-source install, or the headersHelper fetching the archive) whose sha256 a previous --json run reported as shownCommand.sha256; only covers that exact command for that plugin/marketplace]:sha256:' \
+            '*--config=[Set a userConfig option declared in the plugin'\''s manifest (repeatable)]:key=value:' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes; a marketplace-declared command is still shown and must be confirmed - pass -y when not interactive)]' \
-            '--marketplace[Install <plugin> (its bare name) from the marketplace at this source: owner/repo, a git or https URL, or a path; added first if not yet added]:source:_files' \
-            '--registry[For a <package>@npm install: resolve and download from this npm registry instead of the one your npm configuration selects]:url:' \
-            '(-s --scope)'{-s,--scope}'[Installation scope: user, project, or local (default: user)]:scope:(user project local)' \
+            '--marketplace=[Install <plugin> (its bare name) from the marketplace at this source: owner/repo, a git or https URL, or a path; added first if not yet added]:source:_files' \
+            '--registry=[For a <package>@npm install: resolve and download from this npm registry instead of the one your npm configuration selects]:url:' \
+            '(-s --scope)'{-s+,--scope=}'[Installation scope: user, project, or local (default: user)]:scope:(user project local)' \
             '(-y --yes)'{-y,--yes}'[Accept the displayed marketplace-declared command without the confirmation prompt - a plugin installed by running a command, or one fetched via a headersHelper command (required when stdin or stdout is not a TTY)]' \
             ':plugin:_claude_marketplace_plugins'
           ;;
@@ -1184,7 +1184,7 @@ case $subcmd in
           _arguments \
             '--dry-run[List what would be removed without removing]' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '(-s --scope)'{-s,--scope}'[Prune at scope: user, project, or local (default: user)]:scope:(user project local)' \
+            '(-s --scope)'{-s+,--scope=}'[Prune at scope: user, project, or local (default: user)]:scope:(user project local)' \
             '(-y --yes)'{-y,--yes}'[Skip the confirmation prompt (required when stdin or stdout is not a TTY)]'
           ;;
         uninstall|remove)
@@ -1193,7 +1193,7 @@ case $subcmd in
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes; not with --prune)]' \
             '--keep-data[Preserve the plugin'\''s persistent data directory (~/.claude/plugins/data/{id}/)]' \
             '--prune[Also remove auto-installed dependencies that are no longer needed (requires -y in non-interactive contexts)]' \
-            '(-s --scope)'{-s,--scope}'[Uninstall from scope: user, project, or local (default: user)]:scope:(user project local)' \
+            '(-s --scope)'{-s+,--scope=}'[Uninstall from scope: user, project, or local (default: user)]:scope:(user project local)' \
             '(-y --yes)'{-y,--yes}'[Skip the --prune confirmation prompt (required when stdin or stdout is not a TTY)]' \
             ':plugin:_claude_installed_plugins'
           ;;
@@ -1201,7 +1201,7 @@ case $subcmd in
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes)]' \
-            '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
+            '(-s --scope)'{-s+,--scope=}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
             ':plugin:_claude_installed_plugins'
           ;;
         disable)
@@ -1209,22 +1209,22 @@ case $subcmd in
             '(-a --all)'{-a,--all}'[Disable all enabled plugins]' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes)]' \
-            '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
+            '(-s --scope)'{-s+,--scope=}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
             '::plugin:_claude_installed_plugins'
           ;;
         update)
           _arguments \
-            '--accept-command[Accept the marketplace-declared command (a command-source install, or the headersHelper fetching the archive) whose sha256 a previous --json run reported as shownCommand.sha256; only covers that exact command for that plugin/marketplace]:sha256:' \
+            '--accept-command=[Accept the marketplace-declared command (a command-source install, or the headersHelper fetching the archive) whose sha256 a previous --json run reported as shownCommand.sha256; only covers that exact command for that plugin/marketplace]:sha256:' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes; a marketplace-declared command is still shown and must be confirmed - pass -y when not interactive)]' \
-            '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local, managed (default: user)]:scope:(user project local managed)' \
+            '(-s --scope)'{-s+,--scope=}'[Installation scope: user, project, local, managed (default: user)]:scope:(user project local managed)' \
             '(-y --yes)'{-y,--yes}'[Accept the displayed marketplace-declared command without the confirmation prompt - a changed install command, or the headersHelper command that fetches its archive (required when stdin or stdout is not a TTY)]' \
             ':plugin:_claude_installed_plugins'
           ;;
         list)
           _arguments \
             '--available[Include available plugins from marketplaces (requires --json)]' \
-            '--data-size[Measure each installed plugin'\''s saved data directory, or only the named plugin'\''s (requires --json)]::plugin:_claude_installed_plugins' \
+            '--data-size=[Measure each installed plugin'\''s saved data directory, or only the named plugin'\''s (requires --json)]::plugin:_claude_installed_plugins' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Output as JSON]'
           ;;
@@ -1291,23 +1291,23 @@ case $subcmd in
         run)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '--json-path[Config file (default: ~/.claude/daemon.json)]:path:_files' \
-            '--log-file[Log file (default: ~/.claude/daemon.log)]:path:_files' \
+            '--json-path=[Config file (default: ~/.claude/daemon.json)]:path:_files' \
+            '--log-file=[Log file (default: ~/.claude/daemon.log)]:path:_files' \
             '::json-path:_files'
           ;;
         stop)
           _arguments \
             '--any[Also stop a transient (non-service) daemon]' \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '--json-path[Config file (default: ~/.claude/daemon.json)]:path:_files' \
+            '--json-path=[Config file (default: ~/.claude/daemon.json)]:path:_files' \
             '--keep-workers[Leave detached sessions running]' \
-            '--log-file[Log file (default: ~/.claude/daemon.log)]:path:_files'
+            '--log-file=[Log file (default: ~/.claude/daemon.log)]:path:_files'
           ;;
         status|logs|uninstall)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '--json-path[Config file (default: ~/.claude/daemon.json)]:path:_files' \
-            '--log-file[Log file (default: ~/.claude/daemon.log)]:path:_files'
+            '--json-path=[Config file (default: ~/.claude/daemon.json)]:path:_files' \
+            '--log-file=[Log file (default: ~/.claude/daemon.log)]:path:_files'
           ;;
         *)
           _message 'no more arguments'
@@ -1325,24 +1325,24 @@ case $subcmd in
       case $subcmd2 in
         orchestrator)
           _arguments \
-            '--agent-proxy-url[Agent proxy for the runners the spawn-runner hook starts. Passed to the hook as SELF_HOSTED_RUNNER_AGENT_PROXY_URL]:url:' \
-            '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
-            '--debug-dir[DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to <dir>/<jti>.{jwt,json,stderr}]:path:_files -/' \
-            '--environment-secret-file[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
-            '--expected-spawn-seconds[p99 boot time for runners this orchestrator spawns (default: 120)]:n:' \
-            '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
+            '--agent-proxy-url=[Agent proxy for the runners the spawn-runner hook starts. Passed to the hook as SELF_HOSTED_RUNNER_AGENT_PROXY_URL]:url:' \
+            '--api-url=[API base URL (default: https://api.anthropic.com)]:url:' \
+            '--debug-dir=[DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to <dir>/<jti>.{jwt,json,stderr}]:path:_files -/' \
+            '--environment-secret-file=[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
+            '--expected-spawn-seconds=[p99 boot time for runners this orchestrator spawns (default: 120)]:n:' \
+            '--health-port=[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
             '(-h --help)'{-h,--help}'[Show this help message]' \
-            '--hook-concurrency[Max spawn-runner hooks running in parallel (default: 4)]:n:' \
-            '--hook-timeout[SIGTERM the hook after <sec> seconds (default: 60)]:sec:' \
-            '--hooks-dir[Directory containing the spawn-runner hook (REQUIRED)]:path:_files -/' \
-            '--log-level[Log level: info or debug (default: info)]:level:(info debug)' \
-            '--min-idle[Keep at least <n> idle slots free (free capacity across runners, not runner count; default: 0, disabled)]:n:' \
-            '--scm-connector-ca-file[Extra CA bundle (PEM) for TLS to the GHES host]:path:_files' \
-            '--scm-connector-host[GHES hostname to forward to (port defaults to 443). Setting this enables the connector]:host:' \
-            '--scm-connector-host-rewrite[e2e only — redirect the TCP connect while keeping Host/SNI as --scm-connector-host]:from=to_host\:to_port:' \
-            '--scm-connector-id[ghe_configurations.id for this org (REQUIRED with --scm-connector-host)]:n:' \
-            '--scm-connector-provider[Provider slug (default: ghe)]:provider:' \
-            '--shutdown-drain-sec[On SIGTERM, stop polling but give the poll in flight and the running hooks up to <n> seconds to end (default: 0, stop them at once)]:n:'
+            '--hook-concurrency=[Max spawn-runner hooks running in parallel (default: 4)]:n:' \
+            '--hook-timeout=[SIGTERM the hook after <sec> seconds (default: 60)]:sec:' \
+            '--hooks-dir=[Directory containing the spawn-runner hook (REQUIRED)]:path:_files -/' \
+            '--log-level=[Log level: info or debug (default: info)]:level:(info debug)' \
+            '--min-idle=[Keep at least <n> idle slots free (free capacity across runners, not runner count; default: 0, disabled)]:n:' \
+            '--scm-connector-ca-file=[Extra CA bundle (PEM) for TLS to the GHES host]:path:_files' \
+            '--scm-connector-host=[GHES hostname to forward to (port defaults to 443). Setting this enables the connector]:host:' \
+            '--scm-connector-host-rewrite=[e2e only — redirect the TCP connect while keeping Host/SNI as --scm-connector-host]:from=to_host\:to_port:' \
+            '--scm-connector-id=[ghe_configurations.id for this org (REQUIRED with --scm-connector-host)]:n:' \
+            '--scm-connector-provider=[Provider slug (default: ghe)]:provider:' \
+            '--shutdown-drain-sec=[On SIGTERM, stop polling but give the poll in flight and the running hooks up to <n> seconds to end (default: 0, stop them at once)]:n:'
           ;;
         setup|doctor)
           # Extra args are passed to the underlying Claude Code session.
@@ -1361,53 +1361,53 @@ case $subcmd in
       _describe 'self-hosted-runner command' self_hosted_runner_commands
     else
       _arguments \
-        '--agent-proxy-url[Route every session this runner runs through the agent proxy at <url> (https:// only, no user name or password)]:url:' \
-        '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
-        '--base-dir[Base directory for repo checkouts (default: /workspace; required on Windows, which has no default)]:path:_files -/' \
-        '--capacity[Max concurrent sessions (default: 1)]:n:' \
-        '--checkout-hook-timeout-min[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
-        '--client-label[Observability label sent at registration (default: hostname)]:label:' \
-        '--use-anthropic-gh[Offer the built-in gh api to sessions where no gh is installed (default on)]::bool:(true false)' \
+        '--agent-proxy-url=[Route every session this runner runs through the agent proxy at <url> (https:// only, no user name or password)]:url:' \
+        '--api-url=[API base URL (default: https://api.anthropic.com)]:url:' \
+        '--base-dir=[Base directory for repo checkouts (default: /workspace; required on Windows, which has no default)]:path:_files -/' \
+        '--capacity=[Max concurrent sessions (default: 1)]:n:' \
+        '--checkout-hook-timeout-min=[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
+        '--client-label=[Observability label sent at registration (default: hostname)]:label:' \
+        '--use-anthropic-gh=[Offer the built-in gh api to sessions where no gh is installed (default on)]::bool:(true false)' \
         '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching 1P sessions]' \
-        '--confine-repo-settings[Repo-committed-settings confine guard mode: warn (default), enforce or off]:mode:(warn enforce off)' \
-        '--debug-token-dir[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
-        '--defer-shutdown-max-min[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
-        '--diff-finds-nested-repository[Let the web session'\''s Changes pane show the changes in a repository cloned into a sub-folder of a session'\''s working folder. Requires --capacity 1. Default: false]::bool:(true false)' \
-        '--nested-model-access[Let a command a session runs start a Claude Code of its own that can use the model. Needs --nested-model-allow. Default: false]::bool:(true false)' \
-        '--nested-model-call-budget[Most model calls --nested-model-access forwards for one session (default: 200)]:n:' \
-        '*--nested-model-allow[The only models --nested-model-access forwards calls to: comma-separated model ids, a trailing * matches a prefix (repeatable)]:models:' \
-        '*--repository-folder[Folder sessions use for a repository, <owner>/<repo>=<folder> (repeatable)]:mapping:' \
-        '--drain-grace-sec[Keep the runner warm and re-poll the locked account'\''s queue for that many seconds before exiting (default: 0)]:n:' \
-        '--drain-marker-file[Marker file a host writes to announce a graceful drain before sending SIGTERM (telemetry only)]:path:_files' \
-        '--drain-wait-sec[On SIGTERM/SIGINT, wait up to N seconds for each session'\''s in-flight turn and running background tasks to finish]:n:' \
-        '--environment-secret-file[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
-        '--exec-path[Binary to spawn for child sessions. Default: this process'\''s own binary]:path:_files' \
-        '--exit-if-unused-min[Exit the runner if never assigned work for N min (autoscaler scale-down)]:n:' \
-        '*--git-host-rewrite[Rewrite https://<f>/... source URLs to https://<t>/... (repeatable)]:from=to:' \
-        '*--git-ssh-rewrite[Rewrite https://<host>/... source URLs to git@<host>\:... (repeatable)]:host:' \
-        '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
+        '--confine-repo-settings=[Repo-committed-settings confine guard mode: warn (default), enforce or off]:mode:(warn enforce off)' \
+        '--debug-token-dir=[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
+        '--defer-shutdown-max-min=[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
+        '--diff-finds-nested-repository=[Let the web session'\''s Changes pane show the changes in a repository cloned into a sub-folder of a session'\''s working folder. Requires --capacity 1. Default: false]::bool:(true false)' \
+        '--nested-model-access=[Let a command a session runs start a Claude Code of its own that can use the model. Needs --nested-model-allow. Default: false]::bool:(true false)' \
+        '--nested-model-call-budget=[Most model calls --nested-model-access forwards for one session (default: 200)]:n:' \
+        '*--nested-model-allow=[The only models --nested-model-access forwards calls to: comma-separated model ids, a trailing * matches a prefix (repeatable)]:models:' \
+        '*--repository-folder=[Folder sessions use for a repository, <owner>/<repo>=<folder> (repeatable)]:mapping:' \
+        '--drain-grace-sec=[Keep the runner warm and re-poll the locked account'\''s queue for that many seconds before exiting (default: 0)]:n:' \
+        '--drain-marker-file=[Marker file a host writes to announce a graceful drain before sending SIGTERM (telemetry only)]:path:_files' \
+        '--drain-wait-sec=[On SIGTERM/SIGINT, wait up to N seconds for each session'\''s in-flight turn and running background tasks to finish]:n:' \
+        '--environment-secret-file=[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
+        '--exec-path=[Binary to spawn for child sessions. Default: this process'\''s own binary]:path:_files' \
+        '--exit-if-unused-min=[Exit the runner if never assigned work for N min (autoscaler scale-down)]:n:' \
+        '*--git-host-rewrite=[Rewrite https://<f>/... source URLs to https://<t>/... (repeatable)]:from=to:' \
+        '*--git-ssh-rewrite=[Rewrite https://<host>/... source URLs to git@<host>\:... (repeatable)]:host:' \
+        '--health-port=[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
         '(-h --help)'{-h,--help}'[Show this help message]' \
-        '--hold-idle-file[Do not release an idle session (--release-idle-session-min) while this file is a regular file changed in the last 180s]:path:_files' \
-        '--hooks-dir[Directory of lifecycle hook scripts (checkout, command, post-session)]:path:_files -/' \
-        '--host-config-snapshot[Where the startup snapshot of the host config directory is held (default: disk)]:mode:(disk memory)' \
-        '--kill-session-after-min[Cap a session child'\''s wall-clock life at N min (runaway backstop)]:n:' \
-        '--lock-to-account[Lock runner to a single account at registration (webhook-driven on-demand spawn)]:id:' \
-        '--log-file[Tee runner logs to a file in append mode. Stdout is unchanged]:path:_files' \
+        '--hold-idle-file=[Do not release an idle session (--release-idle-session-min) while this file is a regular file changed in the last 180s]:path:_files' \
+        '--hooks-dir=[Directory of lifecycle hook scripts (checkout, command, post-session)]:path:_files -/' \
+        '--host-config-snapshot=[Where the startup snapshot of the host config directory is held (default: disk)]:mode:(disk memory)' \
+        '--kill-session-after-min=[Cap a session child'\''s wall-clock life at N min (runaway backstop)]:n:' \
+        '--lock-to-account=[Lock runner to a single account at registration (webhook-driven on-demand spawn)]:id:' \
+        '--log-file=[Tee runner logs to a file in append mode. Stdout is unchanged]:path:_files' \
         '--log-file-no-follow[Write no log file, and warn on stderr, where --log-file lies behind a symbolic link or names a hard-linked file]' \
-        '--log-level[Log level: info or debug (default: info)]:level:(info debug)' \
-        '--max-hold-min[With --hold-idle-file: release the session anyway N min after it went idle. Default: 1440, 0 disables the hold]:n:' \
-        '--post-session-hook-timeout-sec[SIGTERM budget for the post-session lifecycle hook, on every session end including runner shutdown. Default: 60]:n:' \
-        '--proxy-authorization-command[Shell command whose stdout is the Proxy-Authorization header value, run afresh for each new connection to the egress proxy]:shell command:' \
-        '--proxy-authorization-file[Same as --proxy-authorization-command, but the header value is read from a file]:path:_files' \
+        '--log-level=[Log level: info or debug (default: info)]:level:(info debug)' \
+        '--max-hold-min=[With --hold-idle-file: release the session anyway N min after it went idle. Default: 1440, 0 disables the hold]:n:' \
+        '--post-session-hook-timeout-sec=[SIGTERM budget for the post-session lifecycle hook, on every session end including runner shutdown. Default: 60]:n:' \
+        '--proxy-authorization-command=[Shell command whose stdout is the Proxy-Authorization header value, run afresh for each new connection to the egress proxy]:shell command:' \
+        '--proxy-authorization-file=[Same as --proxy-authorization-command, but the header value is read from a file]:path:_files' \
         '--push-outcome-on-release[On a runner-initiated non-completed session end, push every tracked outcome branch to origin before deleting it]' \
-        '--release-idle-session-min[Release a session slot after N min of no user input]:n:' \
-        '--remove-session-state[Remove a session'\''s per-session state under <base-dir>/_sessions/ when it ends on this runner. Default: false]::bool:(true false)' \
-        '--retire-at[Retire the runner at the given wall-clock time (absolute Unix timestamp, in seconds)]:epoch-seconds:' \
-        '--server-auto-mode-lists[Which of the server'\''s auto mode classifier lists a session may receive in its launcher settings: all, no-allow (default) or none]:mode:(all no-allow none)' \
-        '--session-stop-grace-sec[How long to wait for the Claude process to exit cleanly after a session ends, before force-killing it. Default: 5]:n:' \
-        '*--start-dir[Have Claude start its work in this folder of that repository, <owner>/<repo>=<folder>, for example acme/web=services/api (repeatable)]:mapping:' \
-        '--startup-timeout-min[Release a session slot if the child has not finished starting up N min after spawn. Default: 15. 0 disables]:n:' \
-        '--trust-workspace[Seed persisted trust for each session'\''s repo paths so repo-level .claude/settings.json grants are honored by the child. Default: true]::bool:(true false)' \
+        '--release-idle-session-min=[Release a session slot after N min of no user input]:n:' \
+        '--remove-session-state=[Remove a session'\''s per-session state under <base-dir>/_sessions/ when it ends on this runner. Default: false]::bool:(true false)' \
+        '--retire-at=[Retire the runner at the given wall-clock time (absolute Unix timestamp, in seconds)]:epoch-seconds:' \
+        '--server-auto-mode-lists=[Which of the server'\''s auto mode classifier lists a session may receive in its launcher settings: all, no-allow (default) or none]:mode:(all no-allow none)' \
+        '--session-stop-grace-sec=[How long to wait for the Claude process to exit cleanly after a session ends, before force-killing it. Default: 5]:n:' \
+        '*--start-dir=[Have Claude start its work in this folder of that repository, <owner>/<repo>=<folder>, for example acme/web=services/api (repeatable)]:mapping:' \
+        '--startup-timeout-min=[Release a session slot if the child has not finished starting up N min after spawn. Default: 15. 0 disables]:n:' \
+        '--trust-workspace=[Seed persisted trust for each session'\''s repo paths so repo-level .claude/settings.json grants are honored by the child. Default: true]::bool:(true false)' \
         '--use-anthropic-git-proxy[Opt this runner into Anthropic-managed git. WARNING: deletes and replaces the HOME-level git config of the account running the runner]'
     fi
     return
@@ -1430,7 +1430,7 @@ case $subcmd in
         critique)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '--model[Override which model is used]:model:_claude_models'
+            '--model=[Override which model is used]:model:_claude_models'
           ;;
         reset)
           _arguments \
@@ -1444,7 +1444,7 @@ case $subcmd in
         defaults)
           _arguments \
             '(-h --help)'{-h,--help}'[Display help]' \
-            '--label[Show only rules whose label starts with this prefix (case-insensitive)]:prefix:'
+            '--label=[Show only rules whose label starts with this prefix (case-insensitive)]:prefix:'
           ;;
         *)
           _message 'no more arguments'
@@ -1470,7 +1470,7 @@ case $subcmd in
     ;;
   remote-control)
     _arguments \
-      '--capacity[Max concurrent sessions in worktree or same-dir mode (default: 32)]:n:' \
+      '--capacity=[Max concurrent sessions in worktree or same-dir mode (default: 32)]:n:' \
       '(--no-chrome)--chrome[Turn on Claude in Chrome for spawned sessions (default: off)]' \
       '(--chrome)--no-chrome[Turn off Claude in Chrome for spawned sessions]' \
       '(-c --continue --session-id)'{-c,--continue}'[Resume the last Remote Control session in this directory]' \
@@ -1478,19 +1478,19 @@ case $subcmd in
       '--no-create-session-in-dir[Skip pre-creating a session in the current directory]' \
       '(-d --debug)-d[Enable debug mode for this process]' \
       '(-d --debug)--debug=-[Enable debug mode for this process, with optional category filtering (e.g. --debug=api,hooks)]::filter:' \
-      '--debug-file[Write debug logs to a specific file path]:path:_files' \
+      '--debug-file=[Write debug logs to a specific file path]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]' \
-      '--name[Name for the session (shown in claude.ai/code)]:name:' \
-      '--permission-mode[Permission mode for spawned sessions]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
-      '--remote-control-session-name-prefix[Prefix for auto-generated session names (default: hostname)]:prefix:' \
+      '--name=[Name for the session (shown in claude.ai/code)]:name:' \
+      '--permission-mode=[Permission mode for spawned sessions]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
+      '--remote-control-session-name-prefix=[Prefix for auto-generated session names (default: hostname)]:prefix:' \
       '(--session-id -c --continue)--session-id[Resume a specific Remote Control session by ID (cannot be used with spawn flags or --continue)]:id:' \
-      '--spawn[Spawn mode for on-demand sessions (default: same-dir)]:mode:(same-dir worktree session)' \
+      '--spawn=[Spawn mode for on-demand sessions (default: same-dir)]:mode:(same-dir worktree session)' \
       '(-v --verbose)'{-v,--verbose}'[Show detailed connection and session logs]'
     return
     ;;
   gateway)
     _arguments \
-      '--config[Path to gateway YAML config]:path:_files' \
+      '--config=[Path to gateway YAML config]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]'
     return
     ;;
@@ -1500,7 +1500,7 @@ case $subcmd in
       '--json[Print the raw bugs.json payload instead of formatted findings]' \
       '(--no-post --post)--no-post[Do not post the findings to the PR (the default; accepted for parity with the /ultrareview and /code-review ultra flags)]' \
       '(--no-post --post)--post[Post the finished review'\''s findings to the PR as you (PR targets only; one plain comment, not a review)]' \
-      '--timeout[Maximum minutes to wait for the review to finish (default: 45)]:minutes:' \
+      '--timeout=[Maximum minutes to wait for the review to finish (default: 45)]:minutes:' \
       '--trust-workspace[Trust the current folder for this run only, without asking (for scripts and CI). Takes no value: put a PR number or base branch before it]' \
       '::target:'
     return
@@ -1515,90 +1515,90 @@ fi # end: if [[ -n "$subcmd" ]]
 
 # Only show global flags and commands if no subcommand matched
 _arguments -s \
-  '*--add-dir[Additional directories to allow tool access to]:directory:_files -/' \
-  '--advisor[Enable a server-side advisor tool using the specified model]:model:(fable opus sonnet)' \
-  '--agent[Agent for the current session. Overrides the agent setting]:agent:_claude_agents' \
-  '--agents[JSON object defining custom agents]:json:' \
+  '*--add-dir=[Additional directories to allow tool access to]:directory:_files -/' \
+  '--advisor=[Enable a server-side advisor tool using the specified model]:model:(fable opus sonnet)' \
+  '--agent=[Agent for the current session. Overrides the agent setting]:agent:_claude_agents' \
+  '--agents=[JSON object defining custom agents]:json:' \
   '--allow-dangerously-skip-permissions[Enable bypassing all permission checks as an option, without it being enabled by default. Recommended only for sandboxes with no internet access]' \
-  '*--allowedTools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
-  '*--allowed-tools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
-  '--append-subagent-system-prompt[Append a system prompt to every Task-tool subagent'\''s system prompt, propagated to nested subagents (only works with --print)]:prompt:' \
-  '--append-subagent-system-prompt-file[Read a system prompt from a file and append it to every Task-tool subagent'\''s system prompt (only works with --print)]:file:_files' \
-  '--append-system-prompt[Append a system prompt to the default system prompt]:prompt:' \
-  '--append-system-prompt-file[Append a system prompt from a file to the default system prompt]:file:_files' \
-  '--autocompact[Auto-compact window size (auto, or 100k-1M tokens)]:size:' \
+  '*--allowedTools=[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
+  '*--allowed-tools=[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
+  '--append-subagent-system-prompt=[Append a system prompt to every Task-tool subagent'\''s system prompt, propagated to nested subagents (only works with --print)]:prompt:' \
+  '--append-subagent-system-prompt-file=[Read a system prompt from a file and append it to every Task-tool subagent'\''s system prompt (only works with --print)]:file:_files' \
+  '--append-system-prompt=[Append a system prompt to the default system prompt]:prompt:' \
+  '--append-system-prompt-file=[Append a system prompt from a file to the default system prompt]:file:_files' \
+  '--autocompact=[Auto-compact window size (auto, or 100k-1M tokens)]:size:' \
   '--ax-screen-reader[Render screen-reader friendly output (flat text, no decorative borders or animations)]' \
   '--bare[Minimal mode: skip hooks, LSP, plugin sync, attribution, auto-memory, background prefetches, keychain reads, and CLAUDE.md auto-discovery. Sets CLAUDE_CODE_SIMPLE=1]' \
   '(--bg --background)'{--bg,--background}'[Start the session as a background agent and return immediately (manage with `claude agents`)]' \
-  '*--betas[Beta headers to include in API requests (API key users only)]:betas:' \
+  '*--betas=[Beta headers to include in API requests (API key users only)]:betas:' \
   '--brief[Enable SendUserMessage tool for agent-to-user communication]' \
-  '*--channels[MCP servers to listen for channel notifications (e.g. plugin:<name>@<marketplace> or server:<name>)]:server:' \
+  '*--channels=[MCP servers to listen for channel notifications (e.g. plugin:<name>@<marketplace> or server:<name>)]:server:' \
   '--chrome[Enable Claude in Chrome integration]' \
-  '--client-data-url[URL for a signed configuration document. Claude Code exits if it cannot load it or it does not cover the selected model]:url:' \
+  '--client-data-url=[URL for a signed configuration document. Claude Code exits if it cannot load it or it does not cover the selected model]:url:' \
   '(--cloud --remote)'{--cloud,--remote}'[Create a cloud session with the given description, or attach to an existing one by session ID or claude.ai/code URL (--remote is a deprecated alias)]::description:' \
   '(-c --continue)'{-c,--continue}'[Continue the most recent conversation in the current directory]' \
-  '*--dangerously-load-development-channels[Bypass the channel plugin allowlist for local testing]:server:' \
+  '*--dangerously-load-development-channels=[Bypass the channel plugin allowlist for local testing]:server:' \
   '--dangerously-skip-permissions[Bypass all permission checks. Recommended only for sandboxes with no internet access]' \
-  '(-d --debug)'{-d,--debug}'[Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='\''!hooks,!mcp'\'')]:filter:' \
-  '--debug-file[Write debug logs to a specific file path (implicitly enables debug mode)]:path:_files' \
+  '(-d --debug)'{-d+,--debug=}'[Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='\''!hooks,!mcp'\'')]:filter:' \
+  '--debug-file=[Write debug logs to a specific file path (implicitly enables debug mode)]:path:_files' \
   '--desktop[Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)]' \
   '--disable-slash-commands[Disable all skills and commands]' \
-  '*--disallowedTools[Comma or space-separated list of tool names to deny (e.g. "Bash(git:*) Edit")]:tools:' \
-  '*--disallowed-tools[Comma or space-separated list of tool names to deny (e.g. "Bash(git:*) Edit")]:tools:' \
-  '--effort[Effort level for the current session (low, medium, high, xhigh, max)]:level:(low medium high xhigh max ultracode)' \
-  '--environment[Create a new cloud session that runs on the given self-hosted environment (ccpool_...)]:environment_id:' \
+  '*--disallowedTools=[Comma or space-separated list of tool names to deny (e.g. "Bash(git:*) Edit")]:tools:' \
+  '*--disallowed-tools=[Comma or space-separated list of tool names to deny (e.g. "Bash(git:*) Edit")]:tools:' \
+  '--effort=[Effort level for the current session (low, medium, high, xhigh, max)]:level:(low medium high xhigh max ultracode)' \
+  '--environment=[Create a new cloud session that runs on the given self-hosted environment (ccpool_...)]:environment_id:' \
   '--exclude-dynamic-system-prompt-sections[Move per-machine sections (cwd, env info, memory paths, git status) from the system prompt into the first user message. Improves cross-user prompt-cache reuse. Only applies with the default system prompt (ignored with --system-prompt)]' \
-  '--exec[Run a shell command as a background job instead of a Claude session (requires --bg)]:command:' \
-  '--fallback-model[Enable automatic fallback to specified model(s) when default model is overloaded or not available. Accepts a comma-separated list to try each in order. Re-tries the primary at the start of each user turn (only works with --print)]:model:_sequence _claude_models' \
-  '*--file[File resources to download at startup. Format: file_id:relative_path (e.g., --file file_abc:doc.txt file_def:img.png)]:file:' \
+  '--exec=[Run a shell command as a background job instead of a Claude session (requires --bg)]:command:' \
+  '--fallback-model=[Enable automatic fallback to specified model(s) when default model is overloaded or not available. Accepts a comma-separated list to try each in order. Re-tries the primary at the start of each user turn (only works with --print)]:model:_sequence _claude_models' \
+  '*--file=[File resources to download at startup. Format: file_id:relative_path (e.g., --file file_abc:doc.txt file_def:img.png)]:file:' \
   '--fork-session[When resuming, create a new session ID instead of reusing the original (use with --resume or --continue)]' \
   '--forward-subagent-text[Forward subagent text and thinking blocks as assistant/user messages with parent_tool_use_id set (only works with --print and --output-format=stream-json)]' \
-  '--from-pr[Resume a session linked to a PR by PR number/URL, or open interactive picker with optional search term]:value:' \
+  '--from-pr=[Resume a session linked to a PR by PR number/URL, or open interactive picker with optional search term]:value:' \
   '(-h --help)'{-h,--help}'[Display help for command]' \
   '--ide[Automatically connect to IDE on startup if exactly one valid IDE is available]' \
   '--include-hook-events[Include all hook lifecycle events in the output stream (only works with --output-format=stream-json)]' \
   '--include-partial-messages[Include partial message chunks as they arrive (only works with --print and --output-format=stream-json)]' \
   '--init[Run Setup hooks with the init matcher before starting the session]' \
   '--init-only[Run Setup hooks with the init matcher, then exit]' \
-  '--input-format[Input format (only works with --print): "text" (default), or "stream-json" (realtime streaming input)]:format:(text stream-json)' \
+  '--input-format=[Input format (only works with --print): "text" (default), or "stream-json" (realtime streaming input)]:format:(text stream-json)' \
   '--json-schema[JSON Schema for structured output validation (only works with --print). Example: {"type":"object","properties":{"name":{"type":"string"}},"required":["name"\]\}]:schema:' \
   '--maintenance[Run Setup hooks with the maintenance matcher, then continue]' \
-  '--max-budget-usd[Maximum dollar amount to spend on API calls (only works with --print)]:amount:' \
-  '--max-turns[Limit the number of agentic turns (only works with --print)]:turns:' \
-  '*--mcp-config[Load MCP servers from JSON files or strings (space-separated)]:config:_files' \
-  '--model[Model for the current session. Provide an alias for the latest model (e.g. '\''fable'\'', '\''opus'\'', or '\''sonnet'\'') or a model'\''s full name (e.g. '\''claude-fable-5'\'')]:model:_claude_models' \
-  '(-n --name)'{-n,--name}'[Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)]:name:' \
+  '--max-budget-usd=[Maximum dollar amount to spend on API calls (only works with --print)]:amount:' \
+  '--max-turns=[Limit the number of agentic turns (only works with --print)]:turns:' \
+  '*--mcp-config=[Load MCP servers from JSON files or strings (space-separated)]:config:_files' \
+  '--model=[Model for the current session. Provide an alias for the latest model (e.g. '\''fable'\'', '\''opus'\'', or '\''sonnet'\'') or a model'\''s full name (e.g. '\''claude-fable-5'\'')]:model:_claude_models' \
+  '(-n --name)'{-n+,--name=}'[Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)]:name:' \
   '--no-chrome[Disable Claude in Chrome integration]' \
   '--no-session-persistence[Disable session persistence - sessions will not be saved to disk and cannot be resumed (only works with --print)]' \
-  '--output-format[Output format (only works with --print): "text" (default), "json" (single result), or "stream-json" (realtime streaming)]:format:(text json stream-json)' \
-  '--permission-mode[Permission mode to use for the session]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
-  '--permission-prompt-tool[MCP tool name to handle permission prompts (only works with --print)]:tool:' \
-  '--permission-prompts[Who answers permission prompts with --print: host (the SDK host or --permission-prompt-tool) or none (deny automatically)]:target:(host none)' \
-  '*--plugin-dir[Load a plugin from a directory or .zip for this session only (repeatable: --plugin-dir A --plugin-dir B.zip)]:directory:_files -/' \
-  '*--plugin-url[Fetch a plugin .zip from a URL for this session only (repeatable: --plugin-url A --plugin-url B)]:url:' \
+  '--output-format=[Output format (only works with --print): "text" (default), "json" (single result), or "stream-json" (realtime streaming)]:format:(text json stream-json)' \
+  '--permission-mode=[Permission mode to use for the session]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
+  '--permission-prompt-tool=[MCP tool name to handle permission prompts (only works with --print)]:tool:' \
+  '--permission-prompts=[Who answers permission prompts with --print: host (the SDK host or --permission-prompt-tool) or none (deny automatically)]:target:(host none)' \
+  '*--plugin-dir=[Load a plugin from a directory or .zip for this session only (repeatable: --plugin-dir A --plugin-dir B.zip)]:directory:_files -/' \
+  '*--plugin-url=[Fetch a plugin .zip from a URL for this session only (repeatable: --plugin-url A --plugin-url B)]:url:' \
   '(-p --print)'{-p,--print}'[Print response and exit (useful for pipes). Note: The workspace trust dialog is skipped when Claude is run in non-interactive mode. Only use this in directories you trust]' \
-  '--prompt-suggestions[Enable prompt suggestions. In print/SDK mode, emits a prompt_suggestion message after each turn with a predicted next user prompt]:value:(true false 1 0 yes no on off)' \
-  '--ref[Branch, tag, or SHA to check out in the remote session; defaults to local current branch (requires --cloud or --environment)]:ref:' \
+  '--prompt-suggestions=[Enable prompt suggestions. In print/SDK mode, emits a prompt_suggestion message after each turn with a predicted next user prompt]:value:(true false 1 0 yes no on off)' \
+  '--ref=[Branch, tag, or SHA to check out in the remote session; defaults to local current branch (requires --cloud or --environment)]:ref:' \
   '(--remote-control --rc)'{--remote-control,--rc}'[Start an interactive session with Remote Control enabled (optionally named)]::name:' \
-  '--remote-control-session-name-prefix[Prefix for auto-generated Remote Control session names (default: hostname)]:prefix:' \
+  '--remote-control-session-name-prefix=[Prefix for auto-generated Remote Control session names (default: hostname)]:prefix:' \
   '--replay-user-messages[Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)]' \
   '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
-  '(-r --resume)'{-r,--resume}'[Resume a conversation by session ID or name, or open interactive picker with optional search term]:session:_claude_session_ids' \
+  '(-r --resume)'{-r+,--resume=}'[Resume a conversation by session ID or name, or open interactive picker with optional search term]:session:_claude_session_ids' \
   '--safe-mode[Start with all customizations disabled — useful for troubleshooting a broken configuration. Admin-managed settings still apply. Sets CLAUDE_CODE_SAFE_MODE=1]' \
-  '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \
-  '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
-  '--settings[Path to a settings JSON file or a JSON string to load additional settings from]:file:_files' \
+  '--session-id=[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \
+  '--setting-sources=[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
+  '--settings=[Path to a settings JSON file or a JSON string to load additional settings from]:file:_files' \
   '--strict-mcp-config[Only use MCP servers from --mcp-config, ignoring all other MCP configurations]' \
-  '--system-prompt[System prompt to use for the session]:prompt:' \
-  '--system-prompt-file[Read system prompt from a file]:file:_files' \
-  '--system-prompt-snapshot[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
-  '--teammate-mode[Set agent team display mode]:mode:(auto tmux iterm2 in-process)' \
-  '--teleport[Resume a cloud session in the local terminal, or open an interactive picker with optional session ID]::session-id:' \
-  '--tmux[Create a tmux session for the worktree (requires --worktree). Uses iTerm2 native panes when available; use --tmux=classic for traditional tmux]::style:(classic)' \
-  '*--tools[Specify the list of available tools from the built-in set. Use "" to disable all tools, "default" to use the default set, or specify tool names (e.g. "Bash,Edit,Read")]:tools:' \
+  '--system-prompt=[System prompt to use for the session]:prompt:' \
+  '--system-prompt-file=[Read system prompt from a file]:file:_files' \
+  '--system-prompt-snapshot=[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
+  '--teammate-mode=[Set agent team display mode]:mode:(auto tmux iterm2 in-process)' \
+  '--teleport=[Resume a cloud session in the local terminal, or open an interactive picker with optional session ID]::session-id:' \
+  '--tmux=[Create a tmux session for the worktree (requires --worktree). Uses iTerm2 native panes when available; use --tmux=classic for traditional tmux]::style:(classic)' \
+  '*--tools=[Specify the list of available tools from the built-in set. Use "" to disable all tools, "default" to use the default set, or specify tool names (e.g. "Bash,Edit,Read")]:tools:' \
   '--verbose[Override verbose mode setting from config]' \
   '(-v --version)'{-v,--version}'[Output the version number]' \
-  '(-w --worktree)'{-w,--worktree}'[Create a new git worktree for this session (optionally specify a name)]::name:' \
+  '(-w --worktree)'{-w+,--worktree=}'[Create a new git worktree for this session (optionally specify a name)]::name:' \
   "1:command:($known_commands)" \
   '*:prompt:'
 
