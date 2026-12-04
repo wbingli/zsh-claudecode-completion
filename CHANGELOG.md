@@ -2,6 +2,15 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.337] - 2026-12-04
+
+### Added
+- New `accept-program [path]` command: let Claude Code run a moved or newly installed program, such as git or bwrap
+- New `mcp add --web` flag: add the server to claude.ai as a connector instead of the Claude Code config
+
+### Changed
+- Verified every other command, subcommand and flag against the 2.1.337 `--help` output (including the hidden commands)
+
 ## [2.1.334] - 2026-12-02
 
 ### Added
