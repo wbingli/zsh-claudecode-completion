@@ -734,6 +734,7 @@ typeset -A opt_args
 # name hides it from every completer called from here.
 local -a claude_commands
 claude_commands=(
+  'accept-program:Let Claude Code run a moved or newly installed program, such as git or bwrap'
   'agents:Open agent view (manage background sessions)'
   'attach:Open a background session in this terminal'
   'auth:Manage authentication'
@@ -967,6 +968,7 @@ case $subcmd in
             '(-h --help)'{-h,--help}'[Display help]' \
             '(-s --scope)'{-s,--scope}'[Configuration scope (local, user, or project) (default: local)]:scope:(local user project)' \
             '(-t --transport)'{-t,--transport}'[Transport type (stdio, sse, http). Defaults to stdio if not specified]:transport:(stdio sse http)' \
+            '--web[Add the server to claude.ai as a connector, not to your Claude Code config (needs a claude.ai sign-in on a paid plan)]' \
             ':name:' \
             ':commandOrUrl:_files' \
             '*:args:_files'
@@ -1528,6 +1530,12 @@ case $subcmd in
   setup-token|doctor|update|upgrade)
     _arguments \
       '(-h --help)'{-h,--help}'[Display help]'
+    return
+    ;;
+  accept-program)
+    _arguments \
+      '(-h --help)'{-h,--help}'[Display help]' \
+      '::path:_files'
     return
     ;;
 esac
