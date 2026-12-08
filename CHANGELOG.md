@@ -2,6 +2,11 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.340] - 2026-12-08
+
+### Changed
+- Verified every command, subcommand and flag against the 2.1.340 `--help` output (including the hidden commands); no CLI changes since 2.1.339
+
 ## [2.1.339] - 2026-12-08
 
 ### Added
