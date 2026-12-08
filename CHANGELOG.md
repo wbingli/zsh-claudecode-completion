@@ -2,6 +2,14 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.339] - 2026-12-08
+
+### Added
+- New `self-hosted-runner --no-agent-proxy-session-tokens` flag: register directly, not through the agent proxy, so the runner and its sessions hold real tokens
+
+### Changed
+- Verified every other command, subcommand and flag against the 2.1.339 `--help` output (including the hidden commands)
+
 ## [2.1.337] - 2026-12-04
 
 ### Added
