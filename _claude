@@ -1384,6 +1384,7 @@ case $subcmd in
     else
       _arguments \
         '--agent-proxy-url[Route every session this runner runs through the agent proxy at <url> (https:// only, no user name or password)]:url:' \
+        '--no-agent-proxy-session-tokens[Register directly, not through the agent proxy, so this runner and its sessions hold real tokens. Sessions still go through the proxy]' \
         '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
         '--base-dir[Base directory for repo checkouts (default: /workspace; required on Windows, which has no default)]:path:_files -/' \
         '--capacity[Max concurrent sessions (default: 1)]:n:' \
