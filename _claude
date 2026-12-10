@@ -1339,9 +1339,9 @@ case $subcmd in
     return
     ;;
   self-hosted-runner)
-    # setup, doctor and orchestrator are only recognized as the first word;
+    # setup, doctor, orchestrator and decode-token are only recognized as the first word;
     # with anything else there (or nothing), the options belong to the runner.
-    if (( CURRENT > 2 )) && [[ "$words[2]" == (setup|doctor|orchestrator) ]]; then
+    if (( CURRENT > 2 )) && [[ "$words[2]" == (setup|doctor|orchestrator|decode-token) ]]; then
       subcmd2=$words[2]
       shift words; (( CURRENT-- ))
       case $subcmd2 in
@@ -1356,6 +1356,7 @@ case $subcmd in
             '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
             '(-h --help)'{-h,--help}'[Show this help message]' \
             '--hook-concurrency[Max spawn-runner hooks running in parallel (default: 4)]:n:' \
+            '*--hook-label[Hand this session metadata entry to the hook as CLAUDE_RUNNER_META_<LABEL>; the hook runs only for these values (repeatable)]:label=values:' \
             '--hook-timeout[SIGTERM the hook after <sec> seconds (default: 60)]:sec:' \
             '--hooks-dir[Directory containing the spawn-runner hook (REQUIRED)]:path:_files -/' \
             '--log-level[Log level: info or debug (default: info)]:level:(info debug)' \
@@ -1366,6 +1367,16 @@ case $subcmd in
             '--scm-connector-id[ghe_configurations.id for this org (REQUIRED with --scm-connector-host)]:n:' \
             '--scm-connector-provider[Provider slug (default: ghe)]:provider:' \
             '--shutdown-drain-sec[On SIGTERM, stop polling but give the poll in flight and the running hooks up to <n> seconds to end (default: 0, stop them at once)]:n:'
+          ;;
+        decode-token)
+          _arguments \
+            '--header[Print the JWT header instead of the claims]' \
+            '--no-verify[Skip signature verification and the JWKS fetch (offline inspection only)]' \
+            '--no-check-expiry[Skip the exp/nbf check (signature still verified)]' \
+            '--api-url[API base URL for JWKS fetch (default: $ANTHROPIC_BASE_URL or the built-in default)]:url:' \
+            '--verify[Deprecated: verification is the default]' \
+            '(-h --help)'{-h,--help}'[Show this help]' \
+            '1:token:'
           ;;
         setup|doctor)
           # Extra args are passed to the underlying Claude Code session.
@@ -1380,6 +1391,7 @@ case $subcmd in
         'setup:Interactive wizard: walks you from zero to a working self-hosted runner environment'
         'doctor:Interactive wizard: diagnoses a self-hosted runner deployment'
         'orchestrator:Poll the spawn-hints queue and run the spawn-runner hook once per hint'
+        'decode-token:Decode a session-ingress JWT and print its claims as JSON'
       )
       _describe 'self-hosted-runner command' self_hosted_runner_commands
     else
@@ -1625,7 +1637,7 @@ _arguments -s \
   '--system-prompt-file[Read system prompt from a file]:file:_files' \
   '--system-prompt-snapshot[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
   '--teammate-mode[Set agent team display mode]:mode:(auto tmux iterm2 in-process)' \
-  '--teleport[Resume a cloud session in the local terminal, or open an interactive picker with optional session ID]::session-id:' \
+  '--teleport[Resume a cloud session in the local terminal, or open an interactive picker with optional session ID or link]::session-id:' \
   '--tmux[Create a tmux session for the worktree (requires --worktree). Uses iTerm2 native panes when available; use --tmux=classic for traditional tmux]::style:(classic)' \
   '*--tools[Specify the list of available tools from the built-in set. Use "" to disable all tools, "default" to use the default set, or specify tool names (e.g. "Bash,Edit,Read")]:tools:' \
   '--verbose[Override verbose mode setting from config]' \
