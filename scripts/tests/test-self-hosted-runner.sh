@@ -36,7 +36,7 @@ assert_contains "setup-token" "$output" "top-level commands"
 log "case 2: 'claude self-hosted-runner <TAB>' lists the subcommands"
 output=$(run_completion "$home" "$home" 'claude self-hosted-runner \t')
 assert_no_zsh_errors "$output"
-for cmd in setup doctor orchestrator; do
+for cmd in setup doctor orchestrator decode-token; do
     assert_contains "$cmd" "$output" "self-hosted-runner subcommand '$cmd'"
 done
 # Only the subcommands: neither the runner's flags nor the top-level list.
@@ -60,7 +60,8 @@ log "case 4: 'claude self-hosted-runner orchestrator --<TAB>' offers orchestrato
 output=$(run_completion "$home" "$home" 'claude self-hosted-runner orchestrator --\t')
 assert_no_zsh_errors "$output"
 for flag in --api-url --hooks-dir --hook-concurrency --hook-timeout \
-            --expected-spawn-seconds --min-idle --scm-connector-host --debug-dir; do
+            --expected-spawn-seconds --min-idle --scm-connector-host --debug-dir \
+            --health-host --hook-label; do
     assert_contains -- "$flag" "$output" "orchestrator flag '$flag'"
 done
 for flag in --capacity --base-dir --trust-workspace --retire-at; do
@@ -91,6 +92,14 @@ assert_no_zsh_errors "$output"
 assert_contains -- "--help" "$output" "setup flags"
 assert_contains -- "-h " "$output" "setup flags"
 assert_not_contains -- "--capacity" "$output" "setup flags"
+
+log "case 8a: 'claude self-hosted-runner decode-token --<TAB>' offers its own flags only"
+output=$(run_completion "$home" "$home" 'claude self-hosted-runner decode-token --\t')
+assert_no_zsh_errors "$output"
+for flag in --header --no-verify --no-check-expiry --api-url; do
+    assert_contains -- "$flag" "$output" "decode-token flag '$flag'"
+done
+assert_not_contains -- "--capacity" "$output" "decode-token flags"
 
 log "case 8b: '--server-auto-mode-lists <TAB>' lists all, no-allow and none"
 output=$(run_completion "$home" "$home" 'claude self-hosted-runner --server-auto-mode-lists \t')
