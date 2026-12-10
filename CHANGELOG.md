@@ -2,6 +2,15 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.341] - 2026-12-10
+
+### Added
+- New `--allow-account-switch` flag: when resuming, let your claude.ai account continue a session started with another account or an API key (only works with `--print`)
+- New `self-hosted-runner --health-host` flag (also on `self-hosted-runner orchestrator`): serve `/healthz` and `/metrics` on 127.0.0.1 only
+
+### Changed
+- Verified every other command, subcommand and flag against the 2.1.341 `--help` output (including the hidden commands)
+
 ## [2.1.340] - 2026-12-08
 
 ### Changed

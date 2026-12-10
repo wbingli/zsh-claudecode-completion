@@ -1352,6 +1352,7 @@ case $subcmd in
             '--debug-dir[DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to <dir>/<jti>.{jwt,json,stderr}]:path:_files -/' \
             '--environment-secret-file[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
             '--expected-spawn-seconds[p99 boot time for runners this orchestrator spawns (default: 120)]:n:' \
+            '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
             '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
             '(-h --help)'{-h,--help}'[Show this help message]' \
             '--hook-concurrency[Max spawn-runner hooks running in parallel (default: 4)]:n:' \
@@ -1408,6 +1409,7 @@ case $subcmd in
         '--exit-if-unused-min[Exit the runner if never assigned work for N min (autoscaler scale-down)]:n:' \
         '*--git-host-rewrite[Rewrite https://<f>/... source URLs to https://<t>/... (repeatable)]:from=to:' \
         '*--git-ssh-rewrite[Rewrite https://<host>/... source URLs to git@<host>\:... (repeatable)]:host:' \
+        '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
         '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
         '(-h --help)'{-h,--help}'[Show this help message]' \
         '--hold-idle-file[Do not release an idle session (--release-idle-session-min) while this file is a regular file changed in the last 180s]:path:_files' \
@@ -1548,6 +1550,7 @@ _arguments -s \
   '--advisor[Enable a server-side advisor tool using the specified model]:model:(fable opus sonnet)' \
   '--agent[Agent for the current session. Overrides the agent setting]:agent:_claude_agents' \
   '--agents[JSON object defining custom agents]:json:' \
+  '--allow-account-switch[When resuming, let your claude.ai account continue a session that was started with another account or an API key (only works with --print)]' \
   '--allow-dangerously-skip-permissions[Enable bypassing all permission checks as an option, without it being enabled by default. Recommended only for sandboxes with no internet access]' \
   '*--allowedTools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
   '*--allowed-tools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
