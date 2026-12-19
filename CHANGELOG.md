@@ -2,6 +2,11 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.353] - 2026-12-19
+
+### Added
+- New `self-hosted-runner --hide-token-from-sandbox` flag: Keep the session token from commands in the Bash sandbox
+
 ## [2.1.350] - 2026-12-16
 
 No changes to commands, subcommands or flags. Every command and flag in `--help` for 2.1.350 was already covered, so only the tracked version moved.
