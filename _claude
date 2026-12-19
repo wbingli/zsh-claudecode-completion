@@ -1409,6 +1409,7 @@ case $subcmd in
         '--debug-token-dir[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
         '--defer-shutdown-max-min[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
         '--diff-finds-nested-repository[Let the web session'\''s Changes pane show the changes in a repository cloned into a sub-folder of a session'\''s working folder. Requires --capacity 1. Default: false]::bool:(true false)' \
+        '--hide-token-from-sandbox[Keep the session token from commands in the Bash sandbox. Wrappers, hooks, and commands outside the sandbox keep the token. No effect on Windows. Default: false]::bool:(true false)' \
         '--nested-model-access[Let a command a session runs start a Claude Code of its own that can use the model. Needs --nested-model-allow. Default: false]::bool:(true false)' \
         '--nested-model-call-budget[Most model calls --nested-model-access forwards for one session (default: 200)]:n:' \
         '*--nested-model-allow[The only models --nested-model-access forwards calls to: comma-separated model ids, a trailing * matches a prefix (repeatable)]:models:' \
