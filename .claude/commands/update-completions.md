@@ -98,6 +98,8 @@ Some flags are accepted by the CLI but not listed as their own row in `claude --
 | `--permission-prompt-tool <tool>` | Listed in the `Advanced` section of `/en/cli-reference.md`; absent from `--help` | `claude --permission-prompt-tool 2>&1` → "argument missing" |
 | `--teammate-mode <mode>` | Listed in the `Advanced` section of `/en/cli-reference.md`; absent from `--help` | `claude --teammate-mode 2>&1` → "argument missing"; invalid value lists choices `auto, tmux, iterm2, in-process` |
 | `--teleport [session-id]` | Documented on `/en/claude-code-on-the-web.md` (`--teleport` pulls a cloud session into the terminal); absent from `--help` | `claude --teleport 2>&1` runs without an "unknown option" error |
+| `--metadata <key=value>` | Listed in `/en/cli-reference.md` (used with `--environment`, repeatable); absent from `--help` | `claude --metadata 2>&1` → "argument missing" |
+| `--correlation-id <id>` | Listed in `/en/cli-reference.md` (used with `--environment`); absent from `--help` | `claude --correlation-id 2>&1` → "argument missing" |
 
 Note: `--sdk-url <url>` is also accepted but was deliberately excluded from completions — probing it returns "This flag is reserved for Remote Control worker processes connecting to Anthropic's backend," i.e. it's internal, not user-facing.
 
