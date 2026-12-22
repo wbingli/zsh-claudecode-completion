@@ -2,6 +2,20 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.356] - 2026-12-22
+
+### Added
+- New `self-hosted-runner --hide-token-from-sandbox` flag: keep the session token from commands in the Bash sandbox
+- `--correlation-id` and `--metadata` (repeatable) flags, used with `--environment`. They are documented but not in `--help`, and had been missed
+- `gateway --check`, which 2.1.350 already had and had been missed
+
+### Changed
+- `--strict-mcp-config` descriptions (top level and `agents`) say built-in MCP servers are still used
+- `plugin disable --all` description says built-ins that are on by default are not disabled
+- `self-hosted-runner --configure-git` description says "Anthropic-hosted sessions"
+- `--restricted` description mentions that no plugin language servers are started
+- `best` model alias description now matches the docs: the same model as `opus`
+
 ## [2.1.350] - 2026-12-16
 
 No changes to commands, subcommands or flags. Every command and flag in `--help` for 2.1.350 was already covered, so only the tracked version moved.
