@@ -94,6 +94,8 @@ Some flags are accepted by the CLI but not listed as their own row in `claude --
 | `--append-subagent-system-prompt <prompt>` / `--append-subagent-system-prompt-file <file>` | Listed in `/en/cli-reference.md`; absent from `--help` | `claude --append-subagent-system-prompt 2>&1` → "argument missing" (same for the `-file` form) |
 | `--exec <command>` | Listed in `/en/cli-reference.md` (run a shell command as a background job); absent from `--help` | `claude --bg --exec 2>&1` → "--exec requires a command." Without `--bg` the CLI reports it as an unknown option |
 | `--ref <ref>` | Listed in `/en/cli-reference.md` (used with `--environment` or `--cloud`); absent from `--help` | `claude --ref 2>&1` → "argument missing" |
+| `--correlation-id <id>` | Listed in `/en/cli-reference.md` (used with `--environment`); absent from `--help` | `claude --correlation-id 2>&1` → "argument missing" |
+| `--metadata <key=value>` | Listed in `/en/cli-reference.md` (repeatable, used with `--environment`); absent from `--help` | `claude --metadata 2>&1` → "argument missing" |
 | `--max-turns <turns>` | Listed in the `Print Mode` section of `/en/cli-reference.md`; absent from `--help` | `claude --max-turns 2>&1` → "argument missing" |
 | `--permission-prompt-tool <tool>` | Listed in the `Advanced` section of `/en/cli-reference.md`; absent from `--help` | `claude --permission-prompt-tool 2>&1` → "argument missing" |
 | `--teammate-mode <mode>` | Listed in the `Advanced` section of `/en/cli-reference.md`; absent from `--help` | `claude --teammate-mode 2>&1` → "argument missing"; invalid value lists choices `auto, tmux, iterm2, in-process` |

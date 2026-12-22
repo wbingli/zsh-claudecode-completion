@@ -322,7 +322,7 @@ _claude_models() {
   local -a models
   models=(
     'default:Clear any model override and use the default for your account'
-    'best:Fable where it is available to you, otherwise the same model as opus'
+    'best:The same model as opus'
     'fable:Fable, for your hardest and longest-running tasks'
     'sonnet:Latest Sonnet, for daily coding tasks'
     'opus:Latest Opus, for complex reasoning tasks'
@@ -889,7 +889,7 @@ case $subcmd in
       '--restricted[Start dispatched sessions in restricted mode]' \
       '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
       '--settings[Settings file or JSON string to apply to the agent view and dispatched sessions]:file-or-json:_files' \
-      '--strict-mcp-config[Only use MCP servers from --mcp-config in dispatched sessions]'
+      '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config in dispatched sessions]'
     return
     ;;
   attach|logs|stop|kill)
@@ -1228,7 +1228,7 @@ case $subcmd in
           ;;
         disable)
           _arguments \
-            '(-a --all)'{-a,--all}'[Disable all enabled plugins]' \
+            '(-a --all)'{-a,--all}'[Disable all enabled plugins, except built-ins that are on by default]' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes)]' \
             '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
@@ -1404,11 +1404,12 @@ case $subcmd in
         '--checkout-hook-timeout-min[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
         '--client-label[Observability label sent at registration (default: hostname)]:label:' \
         '--use-anthropic-gh[Offer the built-in gh api to sessions where no gh is installed (default on)]::bool:(true false)' \
-        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching 1P sessions]' \
+        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching Anthropic-hosted sessions]' \
         '--confine-repo-settings[Repo-committed-settings confine guard mode: warn (default), enforce or off]:mode:(warn enforce off)' \
         '--debug-token-dir[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
         '--defer-shutdown-max-min[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
         '--diff-finds-nested-repository[Let the web session'\''s Changes pane show the changes in a repository cloned into a sub-folder of a session'\''s working folder. Requires --capacity 1. Default: false]::bool:(true false)' \
+        '--hide-token-from-sandbox[Keep the session token from commands in the Bash sandbox. No effect on Windows. Default: false]::bool:(true false)' \
         '--nested-model-access[Let a command a session runs start a Claude Code of its own that can use the model. Needs --nested-model-allow. Default: false]::bool:(true false)' \
         '--nested-model-call-budget[Most model calls --nested-model-access forwards for one session (default: 200)]:n:' \
         '*--nested-model-allow[The only models --nested-model-access forwards calls to: comma-separated model ids, a trailing * matches a prefix (repeatable)]:models:' \
@@ -1527,6 +1528,7 @@ case $subcmd in
     ;;
   gateway)
     _arguments \
+      '--check[Run these checks (comma or space-separated) and exit without starting]:checks:_values -s , check config' \
       '--config[Path to gateway YAML config]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]'
     return
@@ -1584,6 +1586,7 @@ _arguments -s \
   '*--dangerously-load-development-channels[Bypass the channel plugin allowlist for local testing]:server:' \
   '--dangerously-skip-permissions[Bypass all permission checks. Recommended only for sandboxes with no internet access]' \
   '(-d --debug)'{-d,--debug}'[Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='\''!hooks,!mcp'\'')]:filter:' \
+  '--correlation-id[ID passed to the spawn-runner hook as CLAUDE_RUNNER_CORRELATION_ID (requires --environment)]:id:' \
   '--debug-file[Write debug logs to a specific file path (implicitly enables debug mode)]:path:_files' \
   '--desktop[Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)]' \
   '--disable-slash-commands[Disable all skills and commands]' \
@@ -1607,6 +1610,7 @@ _arguments -s \
   '--input-format[Input format (only works with --print): "text" (default), or "stream-json" (realtime streaming input)]:format:(text stream-json)' \
   '--json-schema[JSON Schema for structured output validation (only works with --print). Example: {"type":"object","properties":{"name":{"type":"string"}},"required":["name"\]\}]:schema:' \
   '--maintenance[Run Setup hooks with the maintenance matcher, then continue]' \
+  '*--metadata[Label the new cloud session for the orchestrator'\''s --hook-label (requires --environment)]:key=value:' \
   '--max-budget-usd[Maximum dollar amount to spend on API calls (only works with --print)]:amount:' \
   '--max-turns[Limit the number of agentic turns (only works with --print)]:turns:' \
   '*--mcp-config[Load MCP servers from JSON files or strings (space-separated)]:config:_files' \
@@ -1626,13 +1630,13 @@ _arguments -s \
   '(--remote-control --rc)'{--remote-control,--rc}'[Start an interactive session with Remote Control enabled (optionally named)]::name:' \
   '--remote-control-session-name-prefix[Prefix for auto-generated Remote Control session names (default: hostname)]:prefix:' \
   '--replay-user-messages[Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)]' \
-  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
+  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also starts no plugin language servers, confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
   '(-r --resume)'{-r,--resume}'[Resume a conversation by session ID or name, or open interactive picker with optional search term]:session:_claude_session_ids' \
   '--safe-mode[Start with all customizations disabled — useful for troubleshooting a broken configuration. Admin-managed settings still apply. Sets CLAUDE_CODE_SAFE_MODE=1]' \
   '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \
   '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
   '--settings[Path to a settings JSON file or a JSON string to load additional settings from]:file:_files' \
-  '--strict-mcp-config[Only use MCP servers from --mcp-config, ignoring all other MCP configurations]' \
+  '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config, ignoring all other MCP configurations]' \
   '--system-prompt[System prompt to use for the session]:prompt:' \
   '--system-prompt-file[Read system prompt from a file]:file:_files' \
   '--system-prompt-snapshot[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
