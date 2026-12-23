@@ -2,7 +2,7 @@
 
 # Zsh completion script for Claude Code CLI
 # https://github.com/anthropics/claude-code
-# Auto-generated for Claude v2.1.296
+# Auto-generated for Claude v2.1.357
 
 _claude_session_ids() {
   # Claude stores each project under ~/.claude/projects/ with a mangled
@@ -1197,7 +1197,6 @@ case $subcmd in
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes; a marketplace-declared command is still shown and must be confirmed - pass -y when not interactive)]' \
             '--marketplace[Install <plugin> (its bare name) from the marketplace at this source: owner/repo, a git or https URL, or a path; added first if not yet added]:source:_files' \
-            '--registry[For a <package>@npm install: resolve and download from this npm registry instead of the one your npm configuration selects]:url:' \
             '(-s --scope)'{-s,--scope}'[Installation scope: user, project, or local (default: user)]:scope:(user project local)' \
             '(-y --yes)'{-y,--yes}'[Accept the displayed marketplace-declared command without the confirmation prompt - a plugin installed by running a command, or one fetched via a headersHelper command (required when stdin or stdout is not a TTY)]' \
             ':plugin:_claude_marketplace_plugins'
@@ -1360,6 +1359,7 @@ case $subcmd in
             '--hook-timeout[SIGTERM the hook after <sec> seconds (default: 60)]:sec:' \
             '--hooks-dir[Directory containing the spawn-runner hook (REQUIRED)]:path:_files -/' \
             '--log-level[Log level: info or debug (default: info)]:level:(info debug)' \
+            '--no-agent-proxy-session-tokens[The runners'\'' option of that name, passed to the hook as SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS]' \
             '--min-idle[Keep at least <n> idle slots free (free capacity across runners, not runner count; default: 0, disabled)]:n:' \
             '--scm-connector-ca-file[Extra CA bundle (PEM) for TLS to the GHES host]:path:_files' \
             '--scm-connector-host[GHES hostname to forward to (port defaults to 443). Setting this enables the connector]:host:' \
@@ -1424,6 +1424,7 @@ case $subcmd in
         '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
         '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
         '(-h --help)'{-h,--help}'[Show this help message]' \
+        '--hide-token-from-sandbox[Keep the session token from commands in the Bash sandbox. Default: false]::bool:(true false)' \
         '--hold-idle-file[Do not release an idle session (--release-idle-session-min) while this file is a regular file changed in the last 180s]:path:_files' \
         '--hooks-dir[Directory of lifecycle hook scripts (checkout, command, post-session)]:path:_files -/' \
         '--host-config-snapshot[Where the startup snapshot of the host config directory is held (default: disk)]:mode:(disk memory)' \
@@ -1521,12 +1522,14 @@ case $subcmd in
       '--permission-mode[Permission mode for spawned sessions]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
       '--remote-control-session-name-prefix[Prefix for auto-generated session names (default: hostname)]:prefix:' \
       '(--session-id -c --continue)--session-id[Resume a specific Remote Control session by ID (cannot be used with spawn flags or --continue)]:id:' \
+      '--settings[JSON settings file for new sessions, read once at start]:file:_files' \
       '--spawn[Spawn mode for on-demand sessions (default: same-dir)]:mode:(same-dir worktree session)' \
       '(-v --verbose)'{-v,--verbose}'[Show detailed connection and session logs]'
     return
     ;;
   gateway)
     _arguments \
+      '*--check[Run these checks (comma or space-separated) and exit without starting. Available\: config]:check:(config)' \
       '--config[Path to gateway YAML config]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]'
     return
@@ -1562,7 +1565,7 @@ _arguments -s \
   '--advisor[Enable a server-side advisor tool using the specified model]:model:(fable opus sonnet)' \
   '--agent[Agent for the current session. Overrides the agent setting]:agent:_claude_agents' \
   '--agents[JSON object defining custom agents]:json:' \
-  '--allow-account-switch[When resuming, let your claude.ai account continue a session that was started with another account or an API key (only works with --print)]' \
+  '--allow-account-switch[When resuming, let your current sign-in continue a session that was started with another account or an API key (only works with --print)]' \
   '--allow-dangerously-skip-permissions[Enable bypassing all permission checks as an option, without it being enabled by default. Recommended only for sandboxes with no internet access]' \
   '*--allowedTools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
   '*--allowed-tools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
@@ -1570,7 +1573,7 @@ _arguments -s \
   '--append-subagent-system-prompt-file[Read a system prompt from a file and append it to every Task-tool subagent'\''s system prompt (only works with --print)]:file:_files' \
   '--append-system-prompt[Append a system prompt to the default system prompt]:prompt:' \
   '--append-system-prompt-file[Append a system prompt from a file to the default system prompt]:file:_files' \
-  '--autocompact[Auto-compact window size (auto, or 100k-1M tokens)]:size:' \
+  '--autocompact[Auto-compact window size (auto, or at least 100k tokens)]:size:' \
   '--ax-screen-reader[Render screen-reader friendly output (flat text, no decorative borders or animations)]' \
   '--bare[Minimal mode: skip hooks, LSP, plugin sync, attribution, auto-memory, background prefetches, keychain reads, and CLAUDE.md auto-discovery. Sets CLAUDE_CODE_SIMPLE=1]' \
   '(--bg --background)'{--bg,--background}'[Start the session as a background agent and return immediately (manage with `claude agents`)]' \
@@ -1584,6 +1587,7 @@ _arguments -s \
   '*--dangerously-load-development-channels[Bypass the channel plugin allowlist for local testing]:server:' \
   '--dangerously-skip-permissions[Bypass all permission checks. Recommended only for sandboxes with no internet access]' \
   '(-d --debug)'{-d,--debug}'[Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='\''!hooks,!mcp'\'')]:filter:' \
+  '--correlation-id[With --environment, pass an ID to the spawn-runner hook as CLAUDE_RUNNER_CORRELATION_ID]:id:' \
   '--debug-file[Write debug logs to a specific file path (implicitly enables debug mode)]:path:_files' \
   '--desktop[Open in the Claude Desktop app instead of the terminal (with --continue or --resume <id> to pick the session)]' \
   '--disable-slash-commands[Disable all skills and commands]' \
@@ -1610,6 +1614,7 @@ _arguments -s \
   '--max-budget-usd[Maximum dollar amount to spend on API calls (only works with --print)]:amount:' \
   '--max-turns[Limit the number of agentic turns (only works with --print)]:turns:' \
   '*--mcp-config[Load MCP servers from JSON files or strings (space-separated)]:config:_files' \
+  '*--metadata[With --environment, label the new session for the orchestrator'\''s --hook-label (repeatable)]:key=value:' \
   '--model[Model for the current session. Provide an alias for the latest model (e.g. '\''fable'\'', '\''opus'\'', or '\''sonnet'\'') or a model'\''s full name (e.g. '\''claude-fable-5'\'')]:model:_claude_models' \
   '(-n --name)'{-n,--name}'[Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)]:name:' \
   '--no-chrome[Disable Claude in Chrome integration]' \
@@ -1626,7 +1631,7 @@ _arguments -s \
   '(--remote-control --rc)'{--remote-control,--rc}'[Start an interactive session with Remote Control enabled (optionally named)]::name:' \
   '--remote-control-session-name-prefix[Prefix for auto-generated Remote Control session names (default: hostname)]:prefix:' \
   '--replay-user-messages[Re-emit user messages from stdin back on stdout for acknowledgment (only works with --input-format=stream-json and --output-format=stream-json)]' \
-  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
+  '--restricted[Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too). Also starts no plugin language servers, confines the file tools to the working directories (--add-dir included), refuses bypassPermissions, and lets only a person or the configured permission handler approve writes to settings, git and tool-configuration files]' \
   '(-r --resume)'{-r,--resume}'[Resume a conversation by session ID or name, or open interactive picker with optional search term]:session:_claude_session_ids' \
   '--safe-mode[Start with all customizations disabled — useful for troubleshooting a broken configuration. Admin-managed settings still apply. Sets CLAUDE_CODE_SAFE_MODE=1]' \
   '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \

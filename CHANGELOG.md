@@ -2,6 +2,21 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.357] - 2026-12-23
+
+### Added
+- New `--correlation-id <id>` and `--metadata <key=value>` flags (with `--environment`; listed in the docs but not in `--help`, available since 2.1.328 and missed until now)
+- New `gateway --check <checks...>` flag
+- New `remote-control --settings <file>` flag
+- New `self-hosted-runner --hide-token-from-sandbox` flag
+- New `self-hosted-runner orchestrator --no-agent-proxy-session-tokens` flag
+
+### Changed
+- Updated descriptions for `--allow-account-switch`, `--autocompact` and `--restricted`
+
+### Removed
+- `plugin install --registry`: 2.1.357 rejects it as an unknown option
+
 ## [2.1.350] - 2026-12-16
 
 No changes to commands, subcommands or flags. Every command and flag in `--help` for 2.1.350 was already covered, so only the tracked version moved.
