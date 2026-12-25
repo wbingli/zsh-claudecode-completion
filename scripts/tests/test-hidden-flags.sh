@@ -22,6 +22,7 @@ required_flags=(
     "--exec"
     "--maintenance"
     "--ref"
+    "--correlation-id"
 )
 
 for flag in "${required_flags[@]}"; do

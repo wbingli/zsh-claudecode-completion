@@ -594,7 +594,8 @@ _claude_agents() {
     claude 'Catch-all with every tool available to subagents' \
     Explore 'Fast, read-only agent for searching and analyzing codebases' \
     Plan 'Research agent that gathers context before presenting a plan' \
-    claude-code-guide 'Answers questions about Claude Code features'; do
+    claude-code-guide 'Answers questions about Claude Code features' \
+    web-fetch 'Reads web pages for Claude, in sessions that use this subagent'; do
     (( ${+seen[$name]} )) || agents+=("$name:$desc")
   done
 
@@ -1360,7 +1361,7 @@ case $subcmd in
             '--agent-proxy-url[Agent proxy for the runners the spawn-runner hook starts. Passed to the hook as SELF_HOSTED_RUNNER_AGENT_PROXY_URL]:url:' \
             '--no-agent-proxy-session-tokens[Passed to the hook: the runners register directly, not through the agent proxy]' \
             '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
-            '--debug-dir[DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to <dir>/<jti>.{jwt,json,stderr}]:path:_files -/' \
+            '--debug-dir[DEV ONLY — writes each work order'\''s claims and hook stderr, without the email, to <dir>/<jti>.{json,stderr}]:path:_files -/' \
             '--environment-secret-file[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
             '--expected-spawn-seconds[p99 boot time for runners this orchestrator spawns (default: 120)]:n:' \
             '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
@@ -1576,7 +1577,7 @@ _arguments -s \
   '--advisor[Enable a server-side advisor tool using the specified model]:model:(fable opus sonnet)' \
   '--agent[Agent for the current session. Overrides the agent setting]:agent:_claude_agents' \
   '--agents[JSON object defining custom agents]:json:' \
-  '--allow-account-switch[When resuming, let your claude.ai account continue a session that was started with another account or an API key (only works with --print)]' \
+  '--allow-account-switch[When resuming, let your current sign-in continue a session that was started with another account or an API key (only works with --print)]' \
   '--allow-dangerously-skip-permissions[Enable bypassing all permission checks as an option, without it being enabled by default. Recommended only for sandboxes with no internet access]' \
   '*--allowedTools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
   '*--allowed-tools[Comma or space-separated list of tool names to allow (e.g. "Bash(git:*) Edit")]:tools:' \
