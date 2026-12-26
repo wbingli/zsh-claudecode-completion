@@ -53,6 +53,7 @@ Some Claude CLI commands are **hidden** — they work but are not listed in `cla
 | `rm` | `claude rm --help` | Delete a background session and its worktree |
 | `project` | `claude project --help` | Deprecated parent of `project purge`, which v2.1.288 renamed to `claude purge`. The old name still runs and prints a notice |
 | `self-hosted-agent-proxy` | `claude self-hosted-agent-proxy --help` | Run the pinned self-hosted agent proxy (`run`, `download`, `status`, `doctor`; one shared help text and the same options for all) |
+| `rc` | `claude rc --help` | Alias for `remote-control`; shares its `case` branch |
 | `self-hosted-runner` | `claude self-hosted-runner --help` | Start a runner that hosts Claude Code cloud sessions on your infrastructure (`setup`, `doctor`, `orchestrator`; each has its own `--help`, and the output is not in the usual commander format) |
 
 For each hidden command:

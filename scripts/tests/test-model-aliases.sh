@@ -28,7 +28,7 @@ for opt in '--model' 'agents --model' 'plugin eval --model' \
     log "case: 'claude $opt <TAB>' offers the aliases"
     output=$(complete "claude $opt \\t")
     assert_no_completion_errors "$output"
-    assert_contains "Latest Opus" "$output" "aliases for '$opt'"
+    assert_contains "Opus, for most coding" "$output" "aliases for '$opt'"
     assert_contains "Fast and efficient Haiku" "$output" "aliases for '$opt'"
     assert_contains "opusplan" "$output" "aliases for '$opt'"
     assert_contains "sonnet\[1m\]" "$output" "aliases for '$opt'"
@@ -37,13 +37,13 @@ done
 log "case: '--fallback-model <TAB>' offers the aliases"
 output=$(complete 'claude --fallback-model \t')
 assert_no_completion_errors "$output"
-assert_contains "Latest Opus" "$output" "first fallback model"
+assert_contains "Opus, for most coding" "$output" "first fallback model"
 
 log "case: a model already in the list is not offered again"
 output=$(complete 'claude --fallback-model opus,\t')
 assert_no_completion_errors "$output"
-assert_contains "Latest Sonnet" "$output" "second fallback model"
-assert_not_contains "Latest Opus" "$output" "second fallback model"
+assert_contains "Sonnet, for lighter" "$output" "second fallback model"
+assert_not_contains "Opus, for most coding" "$output" "second fallback model"
 
 # zsh prints the separator it will insert right after the completed word,
 # in bold where the terminal can do it, hence strip_ansi. A space there

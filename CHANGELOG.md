@@ -12,8 +12,12 @@ All notable changes to the zsh-claudecode-completion plugin are documented here.
 - `gateway --check` and `remote-control --settings`, missed until now
 - `default` value for `remote-control --permission-mode`, as its `--help` lists it
 - `web-fetch` built-in agent for `--agent` and `agents --agent`
+- `rc`, the alias for `remote-control`
 
 ### Changed
+- `--agents` now completes file paths as well as taking JSON
+- `self-hosted-runner --push-outcome-on-release` takes an optional `true`/`false`
+- Refreshed command, flag and model alias descriptions to match Claude Code 2.1.358 and its model docs, including the `plugin update --scope` default (auto-detect)
 - `--strict-mcp-config` description (top level and `agents`): built-in MCP servers are still used
 - `plugin disable --all` description: built-in plugins that are on by default are left alone
 - `self-hosted-runner --configure-git` description: "1P sessions" is now "Anthropic-hosted sessions"
