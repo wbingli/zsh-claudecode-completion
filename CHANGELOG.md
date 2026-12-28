@@ -2,6 +2,16 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.358] - 2026-12-28
+
+### Added
+- New `self-hosted-runner --hide-token-from-sandbox` flag
+- New hidden `self-hosted-agent-proxy` command (`run`, `download`, `status`, `doctor`) with `--key-file` and `--api-url`
+- Older flags that were missing: `--correlation-id` and `--metadata` (both used with `--environment`), `gateway --check`, `remote-control --settings`, `self-hosted-runner orchestrator --no-agent-proxy-session-tokens`
+
+### Changed
+- Updated descriptions for `--strict-mcp-config` (top level and `agents`), `plugin disable --all`, `self-hosted-runner --configure-git` and `self-hosted-runner orchestrator --debug-dir`
+
 ## [2.1.350] - 2026-12-16
 
 No changes to commands, subcommands or flags. Every command and flag in `--help` for 2.1.350 was already covered, so only the tracked version moved.

@@ -753,6 +753,7 @@ claude_commands=(
   'purge:Delete a project'\''s Claude Code data (transcripts, tasks, file history, and its entry in ~/.claude.json) from this computer only'
   'respawn:Restart a background session (or all of them) so it picks up the current Claude binary'
   'rm:Delete a background session and its worktree (works on already-exited sessions)'
+  'self-hosted-agent-proxy:Run the self-hosted agent proxy on its own Linux machine or in a container'
   'self-hosted-runner:Start a runner process that hosts Claude Code cloud sessions on your infrastructure'
   'setup-token:Set up a long-lived authentication token (requires Claude subscription)'
   'remote-control:Connect your local environment to claude.ai/code'
@@ -889,7 +890,7 @@ case $subcmd in
       '--restricted[Start dispatched sessions in restricted mode]' \
       '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
       '--settings[Settings file or JSON string to apply to the agent view and dispatched sessions]:file-or-json:_files' \
-      '--strict-mcp-config[Only use MCP servers from --mcp-config in dispatched sessions]'
+      '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config in dispatched sessions]'
     return
     ;;
   attach|logs|stop|kill)
@@ -1228,7 +1229,7 @@ case $subcmd in
           ;;
         disable)
           _arguments \
-            '(-a --all)'{-a,--all}'[Disable all enabled plugins]' \
+            '(-a --all)'{-a,--all}'[Disable all enabled plugins, except built-ins that are on by default]' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes)]' \
             '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
@@ -1338,6 +1339,25 @@ case $subcmd in
     fi
     return
     ;;
+  self-hosted-agent-proxy)
+    if (( CURRENT == 2 )) && [[ "$words[2]" != -* ]]; then
+      local -a agent_proxy_commands
+      agent_proxy_commands=(
+        'run:Run the pinned agent proxy version in place of this process'
+        'download:Download the pinned version into the cache and exit'
+        'status:Show the pin, cached versions, key, service and whether a running proxy is ready'
+        'doctor:Check the key, cache, API, update host and service settings'
+      )
+      _describe 'self-hosted-agent-proxy command' agent_proxy_commands
+    else
+      _arguments \
+        '--key-file[The agent proxy key (default: /etc/agent-proxy/agent-proxy-key)]:path:_files' \
+        '--api-url[The Anthropic API URL]:url:' \
+        '(-h --help)'{-h,--help}'[Show this help]' \
+        '1:command:(run download status doctor)'
+    fi
+    return
+    ;;
   self-hosted-runner)
     # setup, doctor, orchestrator and decode-token are only recognized as the first word;
     # with anything else there (or nothing), the options belong to the runner.
@@ -1348,8 +1368,9 @@ case $subcmd in
         orchestrator)
           _arguments \
             '--agent-proxy-url[Agent proxy for the runners the spawn-runner hook starts. Passed to the hook as SELF_HOSTED_RUNNER_AGENT_PROXY_URL]:url:' \
+            '--no-agent-proxy-session-tokens[The runners'\'' option of that name, passed to the hook the same way]' \
             '--api-url[API base URL (default: https://api.anthropic.com)]:url:' \
-            '--debug-dir[DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to <dir>/<jti>.{jwt,json,stderr}]:path:_files -/' \
+            '--debug-dir[DEV ONLY — writes each work order'\''s claims and hook stderr, without the email, to <dir>/<jti>.{json,stderr}]:path:_files -/' \
             '--environment-secret-file[Path to environment secret file (or set SELF_HOSTED_RUNNER_ENVIRONMENT_SECRET)]:path:_files' \
             '--expected-spawn-seconds[p99 boot time for runners this orchestrator spawns (default: 120)]:n:' \
             '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
@@ -1404,7 +1425,7 @@ case $subcmd in
         '--checkout-hook-timeout-min[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
         '--client-label[Observability label sent at registration (default: hostname)]:label:' \
         '--use-anthropic-gh[Offer the built-in gh api to sessions where no gh is installed (default on)]::bool:(true false)' \
-        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching 1P sessions]' \
+        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching Anthropic-hosted sessions]' \
         '--confine-repo-settings[Repo-committed-settings confine guard mode: warn (default), enforce or off]:mode:(warn enforce off)' \
         '--debug-token-dir[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
         '--defer-shutdown-max-min[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
@@ -1424,6 +1445,7 @@ case $subcmd in
         '--health-host[Serve /healthz and /metrics, which ask for no password, on 127.0.0.1 only (default: every network interface)]:host:(127.0.0.1)' \
         '--health-port[Port for /healthz HTTP listener (default: 8080). 0 disables]:port:' \
         '(-h --help)'{-h,--help}'[Show this help message]' \
+        '--hide-token-from-sandbox[Keep the session token from commands in the Bash sandbox. No effect on Windows. Default: false]::bool:(true false)' \
         '--hold-idle-file[Do not release an idle session (--release-idle-session-min) while this file is a regular file changed in the last 180s]:path:_files' \
         '--hooks-dir[Directory of lifecycle hook scripts (checkout, command, post-session)]:path:_files -/' \
         '--host-config-snapshot[Where the startup snapshot of the host config directory is held (default: disk)]:mode:(disk memory)' \
@@ -1520,6 +1542,7 @@ case $subcmd in
       '--name[Name for the session (shown in claude.ai/code)]:name:' \
       '--permission-mode[Permission mode for spawned sessions]:mode:(acceptEdits auto bypassPermissions manual dontAsk plan)' \
       '--remote-control-session-name-prefix[Prefix for auto-generated session names (default: hostname)]:prefix:' \
+      '--settings[JSON settings file for new sessions, read once at start]:file:_files' \
       '(--session-id -c --continue)--session-id[Resume a specific Remote Control session by ID (cannot be used with spawn flags or --continue)]:id:' \
       '--spawn[Spawn mode for on-demand sessions (default: same-dir)]:mode:(same-dir worktree session)' \
       '(-v --verbose)'{-v,--verbose}'[Show detailed connection and session logs]'
@@ -1527,6 +1550,7 @@ case $subcmd in
     ;;
   gateway)
     _arguments \
+      '*--check[Run these checks (comma or space-separated) and exit without starting]:check:(config)' \
       '--config[Path to gateway YAML config]:path:_files' \
       '(-h --help)'{-h,--help}'[Display help]'
     return
@@ -1581,6 +1605,7 @@ _arguments -s \
   '--client-data-url[URL for a signed configuration document. Claude Code exits if it cannot load it or it does not cover the selected model]:url:' \
   '(--cloud --remote)'{--cloud,--remote}'[Create a cloud session with the given description, or attach to an existing one by session ID or claude.ai/code URL (--remote is a deprecated alias)]::description:' \
   '(-c --continue)'{-c,--continue}'[Continue the most recent conversation in the current directory]' \
+  '--correlation-id[ID passed to the spawn-runner hook as CLAUDE_RUNNER_CORRELATION_ID (requires --environment)]:id:' \
   '*--dangerously-load-development-channels[Bypass the channel plugin allowlist for local testing]:server:' \
   '--dangerously-skip-permissions[Bypass all permission checks. Recommended only for sandboxes with no internet access]' \
   '(-d --debug)'{-d,--debug}'[Enable debug mode with optional category filtering (e.g., --debug=hooks,mcp or --debug='\''!hooks,!mcp'\'')]:filter:' \
@@ -1610,6 +1635,7 @@ _arguments -s \
   '--max-budget-usd[Maximum dollar amount to spend on API calls (only works with --print)]:amount:' \
   '--max-turns[Limit the number of agentic turns (only works with --print)]:turns:' \
   '*--mcp-config[Load MCP servers from JSON files or strings (space-separated)]:config:_files' \
+  '*--metadata[Label the new session for the orchestrator'\''s --hook-label (requires --environment; repeatable)]:key=value:' \
   '--model[Model for the current session. Provide an alias for the latest model (e.g. '\''fable'\'', '\''opus'\'', or '\''sonnet'\'') or a model'\''s full name (e.g. '\''claude-fable-5'\'')]:model:_claude_models' \
   '(-n --name)'{-n,--name}'[Set a display name for this session (shown in the prompt box, /resume picker, and terminal title)]:name:' \
   '--no-chrome[Disable Claude in Chrome integration]' \
@@ -1632,7 +1658,7 @@ _arguments -s \
   '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \
   '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
   '--settings[Path to a settings JSON file or a JSON string to load additional settings from]:file:_files' \
-  '--strict-mcp-config[Only use MCP servers from --mcp-config, ignoring all other MCP configurations]' \
+  '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config, ignoring all other MCP configurations]' \
   '--system-prompt[System prompt to use for the session]:prompt:' \
   '--system-prompt-file[Read system prompt from a file]:file:_files' \
   '--system-prompt-snapshot[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
