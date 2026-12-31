@@ -2,7 +2,7 @@
 
 # Zsh completion script for Claude Code CLI
 # https://github.com/anthropics/claude-code
-# Auto-generated for Claude v2.1.296
+# Auto-generated for Claude v2.1.358
 
 _claude_session_ids() {
   # Claude stores each project under ~/.claude/projects/ with a mangled
@@ -889,7 +889,7 @@ case $subcmd in
       '--restricted[Start dispatched sessions in restricted mode]' \
       '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
       '--settings[Settings file or JSON string to apply to the agent view and dispatched sessions]:file-or-json:_files' \
-      '--strict-mcp-config[Only use MCP servers from --mcp-config in dispatched sessions]'
+      '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config in dispatched sessions]'
     return
     ;;
   attach|logs|stop|kill)
@@ -1228,7 +1228,7 @@ case $subcmd in
           ;;
         disable)
           _arguments \
-            '(-a --all)'{-a,--all}'[Disable all enabled plugins]' \
+            '(-a --all)'{-a,--all}'[Disable all enabled plugins, except built-ins that are on by default]' \
             '(-h --help)'{-h,--help}'[Display help]' \
             '--json[Print one machine-readable result line on stdout instead of the human message (same exit codes)]' \
             '(-s --scope)'{-s,--scope}'[Installation scope: user, project, local (default: auto-detect)]:scope:(user project local)' \
@@ -1404,11 +1404,12 @@ case $subcmd in
         '--checkout-hook-timeout-min[Wall-clock budget for each run of the checkout lifecycle hook. Default: 30. 0 disables. Max: 10080]:n:' \
         '--client-label[Observability label sent at registration (default: hostname)]:label:' \
         '--use-anthropic-gh[Offer the built-in gh api to sessions where no gh is installed (default on)]::bool:(true false)' \
-        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching 1P sessions]' \
+        '--configure-git[Set global git identity to Claude <noreply@anthropic.com> and enable commit signing via Anthropic'\''s signing service, matching Anthropic-hosted sessions]' \
         '--confine-repo-settings[Repo-committed-settings confine guard mode: warn (default), enforce or off]:mode:(warn enforce off)' \
         '--debug-token-dir[DEBUG ONLY — writes live tokens to disk. Do not use in production]:path:_files -/' \
         '--defer-shutdown-max-min[On the first SIGTERM/SIGINT, stop taking new work and finish shutting down M minutes later instead of draining]:m:' \
         '--diff-finds-nested-repository[Let the web session'\''s Changes pane show the changes in a repository cloned into a sub-folder of a session'\''s working folder. Requires --capacity 1. Default: false]::bool:(true false)' \
+        '--hide-token-from-sandbox[Keep the session token from commands in the Bash sandbox. No effect on Windows. Default: false]::bool:(true false)' \
         '--nested-model-access[Let a command a session runs start a Claude Code of its own that can use the model. Needs --nested-model-allow. Default: false]::bool:(true false)' \
         '--nested-model-call-budget[Most model calls --nested-model-access forwards for one session (default: 200)]:n:' \
         '*--nested-model-allow[The only models --nested-model-access forwards calls to: comma-separated model ids, a trailing * matches a prefix (repeatable)]:models:' \
@@ -1591,6 +1592,8 @@ _arguments -s \
   '*--disallowed-tools[Comma or space-separated list of tool names to deny (e.g. "Bash(git:*) Edit")]:tools:' \
   '--effort[Effort level for the current session (low, medium, high, xhigh, max)]:level:(low medium high xhigh max ultracode)' \
   '--environment[Create a new cloud session that runs on the given self-hosted environment (ccpool_...)]:environment_id:' \
+  '--correlation-id[Pass an ID to the spawn-runner hook as CLAUDE_RUNNER_CORRELATION_ID (requires --environment)]:id:' \
+  '*--metadata[Label the new session for the orchestrator'\''s --hook-label (requires --environment, repeatable)]:key=value:' \
   '--exclude-dynamic-system-prompt-sections[Move per-machine sections (cwd, env info, memory paths, git status) from the system prompt into the first user message. Improves cross-user prompt-cache reuse. Only applies with the default system prompt (ignored with --system-prompt)]' \
   '--exec[Run a shell command as a background job instead of a Claude session (requires --bg)]:command:' \
   '--fallback-model[Enable automatic fallback to specified model(s) when default model is overloaded or not available. Accepts a comma-separated list to try each in order. Re-tries the primary at the start of each user turn (only works with --print)]:model:_sequence _claude_models' \
@@ -1632,7 +1635,7 @@ _arguments -s \
   '--session-id[Use a specific session ID for the conversation (must be a valid UUID)]:uuid:' \
   '--setting-sources[Comma-separated list of setting sources to load (user, project, local)]:sources:_values -s , source user project local' \
   '--settings[Path to a settings JSON file or a JSON string to load additional settings from]:file:_files' \
-  '--strict-mcp-config[Only use MCP servers from --mcp-config, ignoring all other MCP configurations]' \
+  '--strict-mcp-config[Only use built-in MCP servers and those from --mcp-config, ignoring all other MCP configurations]' \
   '--system-prompt[System prompt to use for the session]:prompt:' \
   '--system-prompt-file[Read system prompt from a file]:file:_files' \
   '--system-prompt-snapshot[Record the system prompt once per conversation and reuse it verbatim on every request and resume]:mode:(on off)' \
