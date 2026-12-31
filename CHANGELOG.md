@@ -2,6 +2,27 @@
 
 All notable changes to the zsh-claudecode-completion plugin are documented here.
 
+## [2.1.358] - 2026-12-24
+
+### Added
+- `self-hosted-agent-proxy` hidden command (`run`, `download`, `status`, `doctor`) with `--key-file` and `--api-url`, missed until now
+- New `self-hosted-runner --hide-token-from-sandbox` flag: keep the session token from commands in the Bash sandbox
+- Global `--correlation-id` and `--metadata` flags (used with `--environment`), missed until now
+- `self-hosted-runner orchestrator --no-agent-proxy-session-tokens`, missed until now
+- `gateway --check` and `remote-control --settings`, missed until now
+- `default` value for `remote-control --permission-mode`, as its `--help` lists it
+- `web-fetch` built-in agent for `--agent` and `agents --agent`
+- `rc`, the alias for `remote-control`
+
+### Changed
+- `--agents` now completes file paths as well as taking JSON
+- `self-hosted-runner --push-outcome-on-release` takes an optional `true`/`false`
+- Refreshed command, flag and model alias descriptions to match Claude Code 2.1.358 and its model docs, including the `plugin update --scope` default (auto-detect)
+- `--strict-mcp-config` description (top level and `agents`): built-in MCP servers are still used
+- `plugin disable --all` description: built-in plugins that are on by default are left alone
+- `self-hosted-runner --configure-git` description: "1P sessions" is now "Anthropic-hosted sessions"
+- `--allow-account-switch` and `self-hosted-runner orchestrator --debug-dir` descriptions match the current `--help`
+
 ## [2.1.350] - 2026-12-16
 
 No changes to commands, subcommands or flags. Every command and flag in `--help` for 2.1.350 was already covered, so only the tracked version moved.
